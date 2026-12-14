@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 上海初中化学互动精讲平台 · 沪科技版（五四学制）20节点知识全景图 &amp; 3D实验库</title>
+  <meta name="description" content="对标 2024—2026 沪科技版（五四学制）上海初中化学（八年级全一册、九年级全一册），集 20 节点知识依赖全景图、新旧教材对比、12 大课标与上海中考操作考实验库（含 4 大 Three.js 3D 互动实验台）、45 分钟教学设计与高频错题集于一体的纯静态教学平台。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle'%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css?v=20261214-2" />
+</head>
+<body>
+  <header class="topnav">
+    <a class="brand" href="#/map">
+      <span class="brand-icon" aria-hidden="true">🧪</span>
+      <span class="brand-text">上海初中化学互动精讲台<small>2026 沪科技版（五四学制）· 八/九年级</small></span>
+    </a>
+    <nav class="nav-tabs" id="nav-tabs" aria-label="主导航">
+      <a href="#/map" data-nav="map">知识全景图</a>
+      <a href="#/lab" data-nav="lab">实验库</a>
+      <a href="#/design" data-nav="design">教学设计</a>
+      <a href="#/mistakes" data-nav="mistakes">错题集</a>
+      <a href="#/help" data-nav="help">使用说明</a>
+    </nav>
+    <div class="nav-right">
+      <div class="progress-pill" title="全学段 20 个核心知识模块掌握进度">
+        <span>掌握进度</span>
+        <div class="progress-track"><div class="progress-fill" id="nav-progress-fill"></div></div>
+        <strong id="nav-progress-text">1 / 20</strong>
+      </div>
+      <input id="global-search" class="search-input" type="search" aria-label="搜索实验或化学章节" placeholder="搜索实验 / 章节（如：氧气、溶液）" />
+    </div>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- 本地打包 Three.js（零外部网络依赖，完全离线可用） -->
+  <script src="./vendor/three.min.js"></script>
+
+  <!-- 2026 上海初中化学知识图谱与实验库数据 -->
+  <script src="./js/data/curriculum.js?v=20261214-2"></script>
+  <script src="./js/data/experiments.js?v=20261214-2"></script>
+
+  <!-- 核心存储、UI、3D 精密实验台与化学玻璃仪器库 -->
+  <script src="./js/core/store.js?v=20261214-2"></script>
+  <script src="./js/core/ui.js?v=20261214-2"></script>
+  <script src="./js/core/three-kit.js?v=20261214-2"></script>
+  <script src="./js/core/chem-kit.js?v=20261214-2"></script>
+
+  <!-- 首批上线的 4 大代表性 3D 化学互动实验模块 -->
+  <script src="./js/experiments/gas-prep.js?v=20261214-2"></script>
+  <script src="./js/experiments/crude-salt.js?v=20261214-2"></script>
+  <script src="./js/experiments/solution-prep.js?v=20261214-2"></script>
+  <script src="./js/experiments/neutralization.js?v=20261214-2"></script>
+
+  <!-- 多视图与路由入口 -->
+  <script src="./js/views/map.js?v=20261214-2"></script>
+  <script src="./js/views/library.js?v=20261214-2"></script>
+  <script src="./js/views/experiment-shell.js?v=20261214-2"></script>
+  <script src="./js/views/design.js?v=20261214-2"></script>
+  <script src="./js/views/mistakes.js?v=20261214-2"></script>
+  <script src="./js/views/help.js?v=20261214-2"></script>
+  <script src="./js/core/app.js?v=20261214-1"></script>
+</body>
+</html>
