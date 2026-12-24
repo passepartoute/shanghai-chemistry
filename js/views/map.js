@@ -68,7 +68,7 @@ CHEM.views.map = function (root, param) {
         '<div>' +
           '<div class="eyebrow">对标 2024—2026 最新沪科技版（五·四学制）上海初中化学 · 学生自学导航图</div>' +
           '<h1 class="page-title">2026 上海初中化学知识依赖全景图：先学谁、靠什么、通往哪，一图看穿</h1>' +
-          '<p class="page-sub">覆盖八年级 6 大专题 + 九年级 4 大专题 + 上海中考综合压轴（共 <strong>20 个核心模块 × ' + CHEM.deps.length + ' 条因果逻辑链</strong>）。卡壳时单击节点看 <strong style="color:var(--orange)">🟠 需先补哪块地基</strong> 与 <strong style="color:var(--teal)">🟢 学完能解锁什么</strong>，联动 <strong>7 节 2D 概念推导课</strong>、<strong>' + readyExpsCount + ' 大 3D 实验台</strong>与 <strong>' + CHEM.quizzes.length + ' 题闯关自测</strong>。</p>' +
+          '<p class="page-sub">覆盖八年级 6 大专题 + 九年级 4 大专题 + 上海中考综合压轴（共 <strong>20 个核心模块 × ' + CHEM.deps.length + ' 条因果逻辑链</strong>）。卡壳时单击节点看 <strong style="color:var(--orange)">🟠 需先补哪块地基</strong> 与 <strong style="color:var(--teal)">🟢 学完能解锁什么</strong>，联动 <strong>' + (CHEM.lessonsMeta ? CHEM.lessonsMeta.length : 10) + ' 节 2D 概念推导课</strong>、<strong>' + readyExpsCount + ' 大 3D 实验台</strong>与 <strong>' + CHEM.quizzes.length + ' 题闯关自测</strong>。</p>' +
         '</div>' +
         '<div class="pill-row">' +
           '<button type="button" class="btn" id="btn-open-toolbox">🧰 溶解性 &amp; 颜色速查箱</button>' +

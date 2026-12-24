@@ -2,7 +2,7 @@
    学生自学建构本地持久化存储（localStorage，零后端、完全离线可用）
    记录内容：
    - mastered:         20 个核心知识模块掌握打卡（默认点亮起点 c01）
-   - lessonsDone:      7 节「概念建构互动课」完成进度（L01 ~ L07）
+   - lessonsDone:      10 节「概念建构互动课」完成进度（L01 ~ L10）
    - wrongQuestions:   闯关练习自动收集的错题池 { [qid]: { count, time } }
    - starredPitfalls:  学生在高频易错自查卡中标记“重点关注”的条目
    - bestScores:       各闯关模式的历史最佳得分 { [mode]: { score, total } }
