@@ -1,12 +1,14 @@
 /* =========================================================================
-   应用入口与 Hash 路由控制器
+   应用入口与 Hash 路由控制器（学生自学建构版）
    支持路由：
-     #/map 或 #/map/:chapterId
-     #/lab 或 #/lab/:searchKeyword
-     #/exp/:expId
-     #/design 或 #/design/:expId
-     #/mistakes
-     #/help
+     #/map 或 #/map/:chapterId      — 20 节点知识依赖全景图
+     #/learn 或 #/learn/:lessonId   — 7 节概念建构 2D 互动微课
+     #/lab 或 #/lab/:searchKeyword  — 12 大核心实验库
+     #/exp/:expId                   — 3D 实验台 / 探究导学自检台
+     #/quiz 或 #/quiz/:mode         — 48 题带提示闯关与错题再练
+     #/mistakes                     — 我的错题本 & 92 条高频易错翻卡
+     #/help                         — 四步自学建构指南
+   （兼容旧链接 #/design，自动平滑跳转至 #/learn）
    ========================================================================= */
 (function () {
   var viewEl = document.getElementById('view');
@@ -25,6 +27,10 @@
     var name = parts[0] || 'map';
     var param = parts.slice(1).join('/');
 
+    if (name === 'design') {
+      name = 'learn';
+      param = '';
+    }
     if (!CHEM.views[name]) name = 'map';
 
     var navName = name === 'exp' ? 'lab' : name;
@@ -48,6 +54,18 @@
         location.hash = q ? '#/lab/' + encodeURIComponent(q) : '#/lab';
       }
     });
+  }
+
+  var headerEl = document.querySelector('.topnav');
+  function syncTopnavHeight() {
+    if (headerEl) {
+      document.documentElement.style.setProperty('--topnav-h', headerEl.offsetHeight + 'px');
+    }
+  }
+  syncTopnavHeight();
+  window.addEventListener('resize', syncTopnavHeight);
+  if (window.ResizeObserver && headerEl) {
+    new ResizeObserver(syncTopnavHeight).observe(headerEl);
   }
 
   window.addEventListener('hashchange', route);

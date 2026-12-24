@@ -1,6 +1,6 @@
 /* =========================================================================
-   视图：实验库（#/lab 或 #/lab/:searchQuery）
-   对标 2022 义务教育化学课标必做实验 + 2026 上海中考 15 分钟化学实验操作考试核心目录
+   视图：互动实验台目录（#/lab 或 #/lab/:searchQuery）
+   面向学生自主实验操作实训与证据链探究（对标 2022 课标必做实验 + 2026 上海 15 分钟化学操作考）
    ========================================================================= */
 window.CHEM = window.CHEM || {};
 CHEM.views = CHEM.views || {};
@@ -18,7 +18,7 @@ CHEM.views.lab = function (root, param) {
     exp:    '气体发生（固液控速 / 固固加热 / 多孔隔板随开随停）、收集与检验验满基本功',
     matter: '空气含氧量测定、CO₂ 性质紫石蕊四花对照与霍夫曼电解水组成验证',
     change: '密闭 vs 敞口容器对照验证质量守恒定律，衔接微观原子守恒',
-    sol:    '上海操作考高频：粗盐提纯（溶解·过滤·蒸发）与一定溶质质量分数 NaCl 溶液配制',
+    sol:    '上海操作考王牌：粗盐提纯（溶解·过滤·蒸发）与一定溶质质量分数 NaCl 溶液配制',
     acid:   '指示剂与 pH 试纸规范测定、酸碱中和实时 pH/温度滴定曲线、碳酸盐与铵态氮肥鉴别',
     ctrl:   '白磷红磷燃烧三条件控制变量对照、金属活动性排序与铁钉生锈三试管对照'
   };
@@ -28,13 +28,13 @@ CHEM.views.lab = function (root, param) {
   root.innerHTML =
     '<div class="page-head">' +
       '<div class="eyebrow">对标 2022 义务教育化学课标必做实验 · 2026 上海中考 15 分钟化学实验操作考试</div>' +
-      '<h1 class="page-title">上海初中化学 ' + CHEM.experiments.length + ' 大核心互动实验库</h1>' +
-      '<p class="page-sub">已率先上线 <strong>' + readyCount + ' 个代表性 Three.js 3D 化学实验台</strong>（O₂/CO₂ 制取检验、粗盐提纯全流程、NaCl 溶液定量配制、酸碱中和 pH 滴定曲线），全部 ' + CHEM.experiments.length + ' 个实验均已配齐 45 分钟教学设计（钩子/梯子/坑）与上海中考易错点库。</p>' +
+      '<h1 class="page-title">上海初中化学 ' + CHEM.experiments.length + ' 大核心实验自主探究台</h1>' +
+      '<p class="page-sub">包含 <strong>' + readyCount + ' 个 Three.js 3D 沉浸实验台</strong>（O₂/CO₂ 制取检验、粗盐提纯全流程、NaCl 溶液定量配制、酸碱中和 pH/温度双传感器滴定）与 <strong>8 个证据链探究自检台</strong>，每个实验均配有上海操作考规范打卡清单、边做边想自测与易错排雷。</p>' +
       '<div class="pill-row" style="margin-top:10px;">' +
-        '<span class="pill teal">⚡ 已上线 3D 实验台 ' + readyCount + ' / ' + CHEM.experiments.length + '</span>' +
-        '<span class="pill blue">📖 12 套完整 45 分钟教案可在线编辑打印</span>' +
-        '<span class="pill orange">💬 边做边问投屏 + 随堂记错题</span>' +
-        '<span class="pill">🔌 纯本地 Three.js · 零依赖离线运行</span>' +
+        '<span class="pill teal">⚡ 3D 沉浸实验台 ' + readyCount + ' 个</span>' +
+        '<span class="pill blue">🧭 12 套操作考步骤自检 &amp; 证据链推演</span>' +
+        '<span class="pill orange">🎯 配套真题闯关 + 错题本联动</span>' +
+        '<a class="pill" style="color:var(--teal);border-color:#99f6e4;background:var(--teal-soft);" href="#/learn">🧠 想先练化学式/离子微观？去概念建构课 →</a>' +
       '</div>' +
     '</div>' +
 
@@ -43,7 +43,7 @@ CHEM.views.lab = function (root, param) {
         '<div class="seg" id="sort-seg">' +
           '<button class="active" data-s="domain">按知识主题</button>' +
           '<button data-s="book">按八/九年级教材顺序</button>' +
-          '<button data-s="ready-first">⚡ 3D 已上线优先</button>' +
+          '<button data-s="ready-first">⚡ 3D 实验台优先</button>' +
         '</div>' +
         '<div class="pill-row" id="domain-filters"></div>' +
       '</div>' +
@@ -85,7 +85,7 @@ CHEM.views.lab = function (root, param) {
     return '<article class="card exp-card ' + (ready ? 'is-ready' : '') + '">' +
       '<a href="#/exp/' + e.id + '" class="exp-thumb" style="color:inherit;">' +
         '<span class="badge-no">#' + noStr + ' · ' + esc(e.type) + '</span>' +
-        '<span class="badge-status pill ' + (ready ? 'teal' : 'blue') + '">' + (ready ? '⚡ 3D 实验台已上线' : '📋 教案就绪·待嵌3D') + '</span>' +
+        '<span class="badge-status pill ' + (ready ? 'teal' : 'blue') + '">' + (ready ? '⚡ 3D 沉浸实验台' : '🧭 探究导学自检台') + '</span>' +
         '<span aria-hidden="true">' + e.icon + '</span>' +
       '</a>' +
       '<div class="exp-body">' +
@@ -97,10 +97,10 @@ CHEM.views.lab = function (root, param) {
         '<p class="exp-desc">' + esc(e.desc) + '</p>' +
       '</div>' +
       '<div class="exp-foot">' +
-        '<span class="muted" style="font-size:12px;font-weight:600;">' + (ready ? '● 3D 交互 + 实时曲线/读数窗' : '○ 操作考要点 + 扩展接口已就绪') + '</span>' +
+        '<span class="muted" style="font-size:12px;font-weight:600;">' + (ready ? '● 3D 自由操控 + 实时传感器/读数窗' : '○ 三步证据链推演 + 操作考勾选自检') + '</span>' +
         '<div class="links">' +
-          '<a href="#/design/' + e.id + '">教学设计</a>' +
-          '<a href="#/exp/' + e.id + '" style="color:' + (ready ? 'var(--teal)' : 'var(--blue)') + ';">' + (ready ? '上课演示 →' : '操作要点 →') + '</a>' +
+          '<a href="#/quiz/exp-' + e.id + '">考点自测</a>' +
+          '<a href="#/exp/' + e.id + '" style="color:' + (ready ? 'var(--teal)' : 'var(--blue)') + ';">' + (ready ? '动手做实验 →' : '开始探究 →') + '</a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -138,11 +138,11 @@ CHEM.views.lab = function (root, param) {
       var plannedGroup = items.filter(function (e) { return !CHEM.isReady(e); });
       var htmlR = '';
       if (readyGroup.length) {
-        htmlR += '<h2 class="group-title">⚡ 已上线 3D 化学互动实验台<small>支持 3D 旋转缩放、实时读数/曲线放大窗、边做边问与实验记录表</small></h2>' +
+        htmlR += '<h2 class="group-title">⚡ 3D 沉浸互动实验台<small>支持 360° 视角操控、误差情境实测（如仰俯视/未冷却）、传感器曲线与边做边想自检</small></h2>' +
           '<div class="exp-grid">' + readyGroup.map(cardHtml).join('') + '</div>';
       }
       if (plannedGroup.length) {
-        htmlR += '<h2 class="group-title">📋 标准课标必做实验（操作考要点 &amp; 教案已配齐，预留 3D 接入）<small>按统一 registerExperiment 接口随时渐进扩展</small></h2>' +
+        htmlR += '<h2 class="group-title">🧭 课标必做实验探究导学自检台<small>三步证据链推演 · 上海操作考评分细则逐项勾选 · 易错说法翻卡排雷</small></h2>' +
           '<div class="exp-grid">' + plannedGroup.map(cardHtml).join('') + '</div>';
       }
       listEl.innerHTML = htmlR;

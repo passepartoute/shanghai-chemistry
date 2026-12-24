@@ -1,9 +1,8 @@
 /* =========================================================================
    视图：2026 上海初中化学知识依赖全景图（#/map 或 #/map/:chapterId）
-   深度融合：
-   - shanghai-geometry-lab：5阶×4行对称20节点知识依赖图谱、新旧教材变革对比抽屉、
-                            移动端分阶卡片抽屉、三栏因果桥梁溯源详情卡（靠谁打底 / 通往哪里）
-   - shanghai-physics：领域色标、关联必做实验一键直达 3D 实验台与教学设计、掌握度持久化
+   面向学生自主建构学习：
+   - 5阶×4行对称20节点知识依赖图谱、新旧教材变革避坑对比、移动端五阶抽屉
+   - 三栏因果桥梁溯源详情卡（靠谁打底 / 通往哪里），一键联动「概念建构课」「3D实验台」与「章节闯关」
    ========================================================================= */
 window.CHEM = window.CHEM || {};
 CHEM.views = CHEM.views || {};
@@ -11,6 +10,7 @@ CHEM.views = CHEM.views || {};
 CHEM.views.map = function (root, param) {
   var ui = CHEM.ui;
   var esc = ui.esc;
+  var chem = ui.chemHtml;
 
   // 默认选中节点：c07《氧气与二氧化碳的制备》（既有丰富上下游依赖，又有已上线双气体 3D 实验台！）
   var selectedId = (param && CHEM.chapterById(param)) ? param : 'c07';
@@ -66,11 +66,14 @@ CHEM.views.map = function (root, param) {
     '<div class="page-head">' +
       '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;">' +
         '<div>' +
-          '<div class="eyebrow">对标 2024—2026 最新沪科技版（五·四学制）上海初中化学（八、九年级全一册）</div>' +
+          '<div class="eyebrow">对标 2024—2026 最新沪科技版（五·四学制）上海初中化学 · 学生自学导航图</div>' +
           '<h1 class="page-title">2026 上海初中化学知识依赖全景图：先学谁、靠什么、通往哪，一图看穿</h1>' +
-          '<p class="page-sub">覆盖八年级 6 大专题 + 九年级 4 大专题 + 上海中考综合压轴（共 <strong>20 个核心模块 × ' + CHEM.deps.length + ' 条因果依赖链</strong>）。单击节点点亮 <strong style="color:var(--orange)">🟠 前置基础</strong> 与 <strong style="color:var(--teal)">🟢 后续进阶</strong>，双击含实验节点直达互动实验台（已上线 <strong>' + readyExpsCount + '</strong> 大 3D 示范实验 + 全部 <strong>' + CHEM.experiments.length + '</strong> 套精编教案与错题库）。</p>' +
+          '<p class="page-sub">覆盖八年级 6 大专题 + 九年级 4 大专题 + 上海中考综合压轴（共 <strong>20 个核心模块 × ' + CHEM.deps.length + ' 条因果逻辑链</strong>）。卡壳时单击节点看 <strong style="color:var(--orange)">🟠 需先补哪块地基</strong> 与 <strong style="color:var(--teal)">🟢 学完能解锁什么</strong>，联动 <strong>7 节 2D 概念推导课</strong>、<strong>' + readyExpsCount + ' 大 3D 实验台</strong>与 <strong>' + CHEM.quizzes.length + ' 题闯关自测</strong>。</p>' +
         '</div>' +
-        '<button type="button" class="btn" id="btn-toggle-roadmap">📚 2026 新旧教材对比 &amp; 十大专题路线 ▾</button>' +
+        '<div class="pill-row">' +
+          '<a class="btn teal" href="#/learn">🧠 先去概念建构课看反应 →</a>' +
+          '<button type="button" class="btn" id="btn-toggle-roadmap">📚 2026 新旧教材对比 &amp; 十大专题 ▾</button>' +
+        '</div>' +
       '</div>' +
     '</div>' +
 
@@ -448,6 +451,15 @@ CHEM.views.map = function (root, param) {
       ? '<div class="callout teal">🟢 <strong>前置条件已齐备！</strong>可直接学习本模块并开展实验探究。</div>'
       : '<div class="callout">💡 建议先巩固直接前置：<strong>' + unmasteredPre.map(function (x) { return esc(CHEM.chapterById(x.id).short); }).join('、') + '</strong>（共 ' + unmasteredPre.length + ' 项未标记掌握）</div>';
 
+    var mappedLesson = (CHEM.chapterLessonMap && CHEM.chapterLessonMap[c.id]) || '';
+    var selfStudyActions =
+      '<div class="pill-row" style="margin-top:10px;">' +
+        (mappedLesson
+          ? '<a class="btn small teal" href="#/learn/' + mappedLesson + '">🧠 进互动概念课亲手推导 →</a>'
+          : '<a class="btn small" href="#/learn/summary">📋 查写反应四步法 &amp; 溶解性表</a>') +
+        '<a class="btn small primary" href="#/quiz/chap-' + c.id + '">🎯 测一测本章真题 →</a>' +
+      '</div>';
+
     var expCardsHtml = exps.length
       ? '<div style="margin-top:12px;">' +
           '<div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">🧪 本模块关联课标必做 / 上海操作考实验</div>' +
@@ -456,11 +468,11 @@ CHEM.views.map = function (root, param) {
             return '<div class="exp-inline-card ' + (rdy ? 'is-ready' : '') + '">' +
               '<div>' +
                 '<div style="font-weight:800;font-size:13.5px;">' + e.icon + ' #' + String(e.no).padStart(2, '0') + ' ' + esc(e.title) + '</div>' +
-                '<div class="muted" style="font-size:11.5px;">' + (rdy ? '⚡ Three.js 3D 实验台已上线 · 支持边做边问' : '📋 含完整 45 分钟教案与易错点诊断') + '</div>' +
+                '<div class="muted" style="font-size:11.5px;">' + (rdy ? '⚡ 3D 沉浸实验台 · 支持亲手操作与边做边想' : '🧭 含三步证据链推演 · 操作考自检清单 · 易错排雷') + '</div>' +
               '</div>' +
               '<div style="display:flex;gap:6px;flex-shrink:0;">' +
-                '<a class="btn small" href="#/design/' + e.id + '">教案</a>' +
-                '<a class="btn small ' + (rdy ? 'teal' : 'primary') + '" href="#/exp/' + e.id + '">' + (rdy ? '⚡ 进 3D 实验台 →' : '实验详情 →') + '</a>' +
+                '<a class="btn small" href="#/quiz/exp-' + e.id + '">自测</a>' +
+                '<a class="btn small ' + (rdy ? 'teal' : 'primary') + '" href="#/exp/' + e.id + '">' + (rdy ? '⚡ 动手做实验 →' : '探究导学 →') + '</a>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -524,19 +536,20 @@ CHEM.views.map = function (root, param) {
           '</div>' +
 
           readyBanner +
+          selfStudyActions +
           expCardsHtml +
 
           '<div style="margin-top:14px;">' +
             '<div style="font-size:13px;font-weight:800;margin-bottom:6px;">🔑 核心考点清单</div>' +
             '<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.75;">' +
-              c.keyPoints.map(function (kp) { return '<li>' + esc(kp) + '</li>'; }).join('') +
+              c.keyPoints.map(function (kp) { return '<li>' + chem(kp) + '</li>'; }).join('') +
             '</ul>' +
           '</div>' +
 
           (c.formulas && c.formulas.length
             ? '<div style="margin-top:12px;">' +
                 '<div style="font-size:13px;font-weight:800;margin-bottom:6px;">🧪 必备方程式 / 定量关系</div>' +
-                c.formulas.map(function (f) { return '<code class="formula-tag">' + esc(f) + '</code>'; }).join('') +
+                c.formulas.map(function (f) { return '<code class="formula-tag">' + chem(f) + '</code>'; }).join('') +
               '</div>'
             : '') +
 
@@ -544,7 +557,7 @@ CHEM.views.map = function (root, param) {
             ? '<div style="margin-top:12px;">' +
                 '<div style="font-size:13px;font-weight:800;color:var(--red);margin-bottom:6px;">⚠️ 上海高频失分易错坑</div>' +
                 '<ul style="margin:0;padding-left:18px;font-size:12.8px;line-height:1.72;color:#7f1d1d;">' +
-                  c.pitfalls.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') +
+                  c.pitfalls.map(function (p) { return '<li>' + chem(p) + '</li>'; }).join('') +
                 '</ul>' +
               '</div>'
             : '') +
