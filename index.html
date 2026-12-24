@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 上海初中化学自学建构平台 · 沪科技版（五四学制）知识全景图 · 概念推导课 · 3D实验与闯关</title>
-  <meta name="description" content="面向上海初中生的 2024—2026 沪科技版（五四学制）化学互动自学建构平台：别急着死记硬背，先亲手看见反应！集 20 节点知识依赖地图、7 节 2D 概念推导微课（含互动溶解性表）、12 大课标与上海操作考实验（含 4 大 Three.js 3D 实验台）、48 题带提示闯关与自动收集错题本于一体。" />
+  <title>2026 上海初中化学自学建构平台 · 沪科技版（五四学制）20节点全景图 · 7节概念课 · 12大3D实验与闯关</title>
+  <meta name="description" content="面向上海初中生的 2024—2026 沪科技版（五四学制）化学互动自学建构平台：别急着死记硬背，先亲手看见反应！集 20 节点知识依赖地图、7 节 2D 概念推导微课（含互动溶解性表）、12 大课标与上海操作考 Three.js 3D 沉浸实验台（配宏微符三视角与探索打卡）、48 题带提示闯关与自动收集错题本于一体。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle'%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./css/style.css?v=20261224-2" />
+  <link rel="stylesheet" href="./css/style.css?v=20261224-3" />
 </head>
 <body>
   <header class="topnav">
@@ -41,30 +41,38 @@
   <script src="./vendor/three.min.js"></script>
 
   <!-- 2026 上海初中化学知识图谱、实验库与闯关溶解性数据 -->
-  <script src="./js/data/curriculum.js?v=20261224-2"></script>
-  <script src="./js/data/experiments.js?v=20261224-2"></script>
-  <script src="./js/data/quizzes.js?v=20261224-2"></script>
+  <script src="./js/data/curriculum.js?v=20261224-3"></script>
+  <script src="./js/data/experiments.js?v=20261224-3"></script>
+  <script src="./js/data/quizzes.js?v=20261224-3"></script>
 
-  <!-- 核心本地学习存储、UI 化学式渲染、3D 精密实验台与化学玻璃仪器库 -->
-  <script src="./js/core/store.js?v=20261224-2"></script>
-  <script src="./js/core/ui.js?v=20261224-2"></script>
-  <script src="./js/core/three-kit.js?v=20261224-2"></script>
-  <script src="./js/core/chem-kit.js?v=20261224-2"></script>
+  <!-- 核心本地学习存储、UI 化学式渲染与速查箱、3D 精密实验台与化学玻璃仪器库 -->
+  <script src="./js/core/store.js?v=20261224-3"></script>
+  <script src="./js/core/ui.js?v=20261224-3"></script>
+  <script src="./js/core/three-kit.js?v=20261224-3"></script>
+  <script src="./js/core/chem-kit.js?v=20261224-3"></script>
 
-  <!-- 4 大代表性 Three.js 3D 化学互动实验模块 -->
-  <script src="./js/experiments/gas-prep.js?v=20261224-2"></script>
-  <script src="./js/experiments/crude-salt.js?v=20261224-2"></script>
-  <script src="./js/experiments/solution-prep.js?v=20261224-2"></script>
-  <script src="./js/experiments/neutralization.js?v=20261224-2"></script>
+  <!-- 全量 12 大课标必做与上海中考操作考 Three.js 3D 化学互动实验模块 -->
+  <script src="./js/experiments/gas-prep.js?v=20261224-3"></script>
+  <script src="./js/experiments/co2-props.js?v=20261224-3"></script>
+  <script src="./js/experiments/air-oxygen.js?v=20261224-3"></script>
+  <script src="./js/experiments/water-electrolysis.js?v=20261224-3"></script>
+  <script src="./js/experiments/mass-conservation.js?v=20261224-3"></script>
+  <script src="./js/experiments/crude-salt.js?v=20261224-3"></script>
+  <script src="./js/experiments/solution-prep.js?v=20261224-3"></script>
+  <script src="./js/experiments/acid-base-test.js?v=20261224-3"></script>
+  <script src="./js/experiments/neutralization.js?v=20261224-3"></script>
+  <script src="./js/experiments/salt-fertilizer.js?v=20261224-3"></script>
+  <script src="./js/experiments/combustion.js?v=20261224-3"></script>
+  <script src="./js/experiments/metals-rust.js?v=20261224-3"></script>
 
   <!-- 学生自学建构多视图与路由入口 -->
-  <script src="./js/views/map.js?v=20261224-2"></script>
-  <script src="./js/views/learn.js?v=20261224-2"></script>
-  <script src="./js/views/library.js?v=20261224-2"></script>
-  <script src="./js/views/experiment-shell.js?v=20261224-2"></script>
-  <script src="./js/views/quiz.js?v=20261224-2"></script>
-  <script src="./js/views/mistakes.js?v=20261224-2"></script>
-  <script src="./js/views/help.js?v=20261224-2"></script>
-  <script src="./js/core/app.js?v=20261224-2"></script>
+  <script src="./js/views/map.js?v=20261224-3"></script>
+  <script src="./js/views/learn.js?v=20261224-3"></script>
+  <script src="./js/views/library.js?v=20261224-3"></script>
+  <script src="./js/views/experiment-shell.js?v=20261224-3"></script>
+  <script src="./js/views/quiz.js?v=20261224-3"></script>
+  <script src="./js/views/mistakes.js?v=20261224-3"></script>
+  <script src="./js/views/help.js?v=20261224-3"></script>
+  <script src="./js/core/app.js?v=20261224-3"></script>
 </body>
 </html>

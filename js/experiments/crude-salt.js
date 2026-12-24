@@ -535,7 +535,35 @@ CHEM.registerExperiment('crude-salt', {
         { label: '蒸发结晶', value: S.evapPct.toFixed(0) + '%' },
         { label: '预计产率', value: S.evapPct >= 55 ? ((curM / 5) * 100).toFixed(1) + '%' : '待结晶' }
       ]);
+
+      if (S.dissolvePct >= 95 && S.waterEnough) ctx.completeQuest('cs-dissolve');
+      if (S.filterPct >= 95 && S.paperIntact && S.useGuideRod) ctx.completeQuest('cs-filter');
+      if (!S.lampOn && S.evapPct >= 78 && !S.splattered) ctx.completeQuest('cs-evap');
     });
+
+    ctx.initQuests([
+      { id: 'cs-dissolve', short: '搅拌溶解粗盐',   label: '工位① 足量水并用玻璃棒搅拌完成粗盐溶解' },
+      { id: 'cs-filter',   short: '一贴二低三靠过滤', label: '工位② 滤纸完好、玻璃棒引流得到清澈透明滤液' },
+      { id: 'cs-evap',     short: '较多固体停火余热蒸干', label: '工位③ 在蒸发度 78%~93% 出现较多固体时及时熄灯，利用余热无飞溅蒸干' }
+    ]);
+
+    function syncSaltTriad() {
+      ctx.setTriad({
+        macro: S.station === 'dissolve'
+          ? '工位① 溶解：黄褐色粗盐投入水中，玻璃棒搅拌加速食盐晶体溶解，难溶泥沙沉于杯底（玻璃棒作用：搅拌，加速溶解）。'
+          : S.station === 'filter'
+          ? ('工位② 过滤：粗盐水沿玻璃棒引流进入三层滤纸侧，泥沙留在滤纸上，下方烧杯得到' + (S.paperIntact ? '无色澄清滤液' : '浑浊液体（滤纸破损！）') + '（玻璃棒作用：引流）。')
+          : ('工位③ 蒸发：酒精灯加热蒸发皿并不断搅拌防飞溅，水分析出大量白色 NaCl 晶体，出现较多固体即停火靠余热蒸干（玻璃棒作用：搅拌防液滴飞溅）。'),
+        micro: '全流程均为【物理变化】！溶解时水分子包围 Na⁺、Cl⁻ 扩散成均一溶液；过滤靠滤纸微孔按颗粒大小拦截泥沙大颗粒，水合 Na⁺、Cl⁻ 自由穿过滤纸；蒸发时 H₂O 分子受热逸出，Na⁺ 与 Cl⁻ 重新堆积成晶体。',
+        symbol: '精盐产率 = [m(精盐) / m(粗盐 5.00g)] × 100% ｜ 理论值 80.0%（偏低常见因：未溶完/未引流溅出/飞溅；偏高因：滤纸破损/未蒸干含水）'
+      });
+    }
+
+    var origRenderSalt = renderControls;
+    renderControls = function () {
+      origRenderSalt();
+      syncSaltTriad();
+    };
 
     ctx.setHint('点击左上角可聚焦①溶解、②过滤（一贴二低三靠）、③蒸发结晶工位；在蒸发度 80% 左右及时盖灭酒精灯体验“余热蒸干”满分操作');
     renderControls();

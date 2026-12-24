@@ -527,6 +527,35 @@ CHEM.registerExperiment('neutralization', {
       }
     });
 
+    ctx.initQuests([
+      { id: 'nt-eq',  short: '捕捉 pH=7 与最高温', label: '滴定至 V = 20.0 mL 附近捕捉颜色突变、pH=7.00 突跃与温度峰值 26.8°C' },
+      { id: 'nt-rev', short: '翻转碱入酸曲线',     label: '切换左上角「② NaOH 滴入稀盐酸」，观察 pH 曲线起点由 >7 反转为 <7' },
+      { id: 'nt-non', short: '验证无指示剂无现象', label: '切换「不加指示剂」体会为什么中和反应必须借助指示剂或 pH 传感器证明反应发生' }
+    ]);
+
+    var origSyncNt = syncAll;
+    syncAll = function () {
+      origSyncNt();
+      var ph = calcPhAt(S.volMl, S.direction);
+      var temp = calcTempAt(S.volMl);
+      var sh = solutionHex(ph);
+      var exact = Math.abs(S.volMl - 20.0) <= 0.55;
+      if (exact) ctx.completeQuest('nt-eq');
+      if (S.direction === 'base-to-acid') ctx.completeQuest('nt-rev');
+      if (S.indicator === 'none') ctx.completeQuest('nt-non');
+
+      var solutesTxt = exact ? '只有 NaCl（恰好完全中和）'
+        : ((S.direction === 'acid-to-base' && S.volMl < 20) || (S.direction === 'base-to-acid' && S.volMl > 20))
+        ? 'NaCl 和 NaOH（碱过量/剩余，pH > 7）'
+        : 'NaCl 和 HCl（酸过量/剩余，pH < 7）';
+
+      ctx.setTriad({
+        macro: '已滴加 ' + S.volMl.toFixed(1) + ' mL，烧杯溶液呈【' + sh.desc + '】；pH 传感器读数 ' + ph.toFixed(2) + '，温度传感器读数 ' + temp.toFixed(1) + '°C' + (exact ? '（达全场最高温，铁证中和反应放热！）。' : '。'),
+        micro: '微观实质：H⁺ + OH⁻ == H₂O！Na⁺ 与 Cl⁻ 始终在水中自由游离（旁观离子）。' + (exact ? '此时 H⁺ 与 OH⁻ 恰好全部结合成水分子！' : (ph > 7 ? '当前溶液中仍有游离 OH⁻。' : '当前溶液中存在游离 H⁺（加石蕊/碳酸钠/锌粒可检出，加 AgNO₃ 无效！）。')),
+        symbol: 'NaOH + HCl == NaCl + H₂O ｜ 当前烧杯溶质（除指示剂）：' + solutesTxt
+      });
+    };
+
     ctx.setHint('点击「▶ 自动滴定」或「+0.5mL 精滴」，观察 V=20.0 mL 处酚酞由红恰好变无色、pH 突跃至 7.00 且温度达到最高峰 26.8°C');
     syncAll();
     renderControls();

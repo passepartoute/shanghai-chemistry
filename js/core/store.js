@@ -48,6 +48,9 @@ CHEM.store = (function () {
   if (!state.expChecks || typeof state.expChecks !== 'object') {
     state.expChecks = {};
   }
+  if (!state.expQuests || typeof state.expQuests !== 'object') {
+    state.expQuests = {};
+  }
   state.notes = Array.isArray(state.notes) ? state.notes : [];
 
   function save() {
@@ -137,6 +140,18 @@ CHEM.store = (function () {
       state.expChecks[expId][idx] = !state.expChecks[expId][idx];
       save();
       return !!state.expChecks[expId][idx];
+    },
+
+    /* 5b. 3D 实验台关键证据探索自动打卡 */
+    isQuestDone: function (expId, qid) {
+      return !!(state.expQuests[expId] && state.expQuests[expId][qid]);
+    },
+    completeQuest: function (expId, qid) {
+      state.expQuests[expId] = state.expQuests[expId] || {};
+      if (state.expQuests[expId][qid]) return false;
+      state.expQuests[expId][qid] = true;
+      save();
+      return true;
     },
 
     /* 6. 学生自建错题反思笔记 */

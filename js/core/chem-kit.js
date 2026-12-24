@@ -427,6 +427,75 @@ CHEM.kit = (function () {
     c.restore();
   }
 
+  /* ---------- 3D 高硼硅圆底试管（支持动态液柱、颜色、管底固体颗粒、液面油封层） ---------- */
+  function makeTestTube(radius, height) {
+    var r = radius || 1.15, h = height || 10.5;
+    var g = new T.Group();
+    var gm = glassMaterial(0.28);
+
+    var wall = new T.Mesh(new T.CylinderGeometry(r, r, h - r, 26, 1, true), gm);
+    wall.position.y = r + (h - r) / 2;
+    g.add(wall);
+
+    var hemi = new T.Mesh(new T.SphereGeometry(r, 24, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), gm);
+    hemi.position.y = r;
+    g.add(hemi);
+
+    var lip = new T.Mesh(new T.TorusGeometry(r + 0.05, 0.1, 8, 26), new T.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22 }));
+    lip.rotation.x = Math.PI / 2;
+    lip.position.y = h;
+    g.add(lip);
+
+    var liqMat = new T.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48, roughness: 0.16, depthWrite: false });
+    var liqCyl = new T.Mesh(new T.CylinderGeometry(r - 0.12, r - 0.12, 1, 22), liqMat);
+    var liqBot = new T.Mesh(new T.SphereGeometry(r - 0.12, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), liqMat);
+    liqBot.position.y = r;
+    g.add(liqCyl);
+    g.add(liqBot);
+
+    var oilMat = new T.MeshStandardMaterial({ color: 0xfacc15, transparent: true, opacity: 0.78, roughness: 0.2 });
+    var oilLayer = new T.Mesh(new T.CylinderGeometry(r - 0.12, r - 0.12, 0.45, 22), oilMat);
+    oilLayer.visible = false;
+    g.add(oilLayer);
+
+    var solidMat = new T.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.78 });
+    var solidBall = new T.Mesh(new T.SphereGeometry(r - 0.22, 16, 12), solidMat);
+    solidBall.scale.set(1, 0.65, 1);
+    solidBall.position.y = r * 0.75;
+    solidBall.visible = false;
+    g.add(solidBall);
+
+    function setLiquid(level, colorHex, opacity) {
+      if (level <= 0.05) {
+        liqCyl.visible = false;
+        liqBot.visible = false;
+        oilLayer.visible = false;
+        return;
+      }
+      liqBot.visible = true;
+      var cylH = Math.max(0.05, Math.min(h - r - 0.4, level - r * 0.7));
+      liqCyl.visible = cylH > 0.06;
+      liqCyl.scale.set(1, cylH, 1);
+      liqCyl.position.y = r + cylH / 2;
+      if (colorHex != null) liqMat.color.setHex(colorHex);
+      if (opacity != null) liqMat.opacity = opacity;
+      oilLayer.position.y = r + cylH + 0.23;
+    }
+
+    function setOil(visible) {
+      oilLayer.visible = !!visible;
+    }
+
+    function setSolid(visible, colorHex, scaleY) {
+      solidBall.visible = !!visible;
+      if (colorHex != null) solidMat.color.setHex(colorHex);
+      if (scaleY != null) solidBall.scale.set(1, scaleY, 1);
+    }
+
+    setLiquid(h * 0.45, 0x7dd3fc, 0.42);
+    return { group: g, setLiquid: setLiquid, setOil: setOil, setSolid: setSolid, radius: r, height: h };
+  }
+
   return {
     glassMaterial: glassMaterial,
     makeStand: makeStand,
@@ -434,6 +503,7 @@ CHEM.kit = (function () {
     makeConicalFlask: makeConicalFlask,
     makeAlcoholLamp: makeAlcoholLamp,
     makeTube: makeTube,
+    makeTestTube: makeTestTube,
     drawCylinderMeniscusInset: drawCylinderMeniscusInset,
     drawBalanceInset: drawBalanceInset
   };

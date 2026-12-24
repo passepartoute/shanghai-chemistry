@@ -807,7 +807,48 @@ CHEM.registerExperiment('gas-prep', {
         { label: '瓶内气压', value: S.pressureKpa.toFixed(1) + ' kPa' },
         { label: '状态', value: S.gasVolMl >= 119.5 ? '已集满' : (rate > 0.5 ? '产气收集中' : '已暂停') }
       ]);
+
+      // 自动检测探索证据打卡
+      if (S.mode !== 'co2' && S.gasVolMl >= 115 && !S.backsuckWarn) ctx.completeQuest('o2-full');
+      if (S.mode === 'co2' && !S.valveOpen && S.acidDropOffset > 0.68) ctx.completeQuest('co2-kipp');
+      if (S.mode === 'co2' && S.limeTurbidity > 0.45) ctx.completeQuest('co2-lime');
     });
+
+    ctx.initQuests([
+      { id: 'o2-full',  short: '集满一瓶 O₂',    label: '用双氧水或高锰酸钾法规范集满一瓶 O₂（≥115 mL）' },
+      { id: 'co2-kipp', short: '多孔隔板随关随停', label: '在 CO₂ 多孔隔板模式下关闭活塞，观察气压将稀盐酸压回长颈漏斗实现固液分离' },
+      { id: 'co2-lime', short: '石灰水验 CO₂',   label: '将制得的 CO₂ 通入澄清石灰水，观察生成 CaCO₃ 白色浑浊' }
+    ]);
+
+    function syncGasTriad() {
+      if (S.mode === 'h2o2') {
+        ctx.setTriad({
+          macro: '分液漏斗旋开后双氧水逐滴滴入锥形瓶，黑色 MnO₂ 表面迅速涌出大量气泡，集气瓶内水位持续下降（或排空气收集）。',
+          micro: 'MnO₂ 作催化剂改变化学反应速率（自身质量和化学性质不变）；H₂O₂ 分子分裂为 H、O 原子并重组成 H₂O 分子和 O₂ 分子逸出。',
+          symbol: '2H₂O₂ ==(MnO₂)== 2H₂O + O₂↑ ｜ 发生装置：固液常温型（分液漏斗可控滴速）'
+        });
+      } else if (S.mode === 'kmno4') {
+        ctx.setTriad({
+          macro: '酒精灯外焰加热暗紫色 KMnO₄ 固体，管口棉花阻挡粉末，水槽导管口连续均匀冒泡后收集无色 O₂；结束必先撤导管后熄灯！',
+          micro: '受热提供能量使 KMnO₄ 晶体解离重组释放 O₂ 分子；若先熄灯，管内气体分子降温动能减小、压强骤降，大气压会将冷水压入热试管。',
+          symbol: '2KMnO₄ ==(△)== K₂MnO₄ + MnO₂ + O₂↑ ｜ 发生装置：固固加热型（管口微向下倾斜）'
+        });
+      } else {
+        ctx.setTriad({
+          macro: S.valveOpen
+            ? '活塞开启：稀盐酸淹没多孔隔板上的块状大理石，表面持续冒出无色 CO₂ 气泡；通入澄清石灰水变白色浑浊。'
+            : '活塞关闭：继续产生的 CO₂ 无法排出使瓶内气压升至 ~113 kPa，把稀盐酸压回长颈漏斗，液面降到隔板以下，固液分离反应自停！',
+          micro: '酸中 H⁺ 与大理石 CaCO₃ 作用生成不稳定 H₂CO₃ 立即分解为 CO₂ 分子逸出；粉末固体会漏过隔板孔隙，故不可用多孔隔板控停。',
+          symbol: '制备：CaCO₃ + 2HCl == CaCl₂ + H₂O + CO₂↑ ｜ 检验：CO₂ + Ca(OH)₂ == CaCO₃↓ + H₂O'
+        });
+      }
+    }
+
+    var origRenderControls = renderControls;
+    renderControls = function () {
+      origRenderControls();
+      syncGasTriad();
+    };
 
     ctx.setHint('左上角可切换 O₂ 两种制法与 CO₂ 多孔隔板随开随停装置；右侧可动手操作活塞控速、木条验满与澄清石灰水检验');
     rebuildPipe();

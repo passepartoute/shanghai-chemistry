@@ -28,13 +28,13 @@ CHEM.views.lab = function (root, param) {
   root.innerHTML =
     '<div class="page-head">' +
       '<div class="eyebrow">对标 2022 义务教育化学课标必做实验 · 2026 上海中考 15 分钟化学实验操作考试</div>' +
-      '<h1 class="page-title">上海初中化学 ' + CHEM.experiments.length + ' 大核心实验自主探究台</h1>' +
-      '<p class="page-sub">包含 <strong>' + readyCount + ' 个 Three.js 3D 沉浸实验台</strong>（O₂/CO₂ 制取检验、粗盐提纯全流程、NaCl 溶液定量配制、酸碱中和 pH/温度双传感器滴定）与 <strong>8 个证据链探究自检台</strong>，每个实验均配有上海操作考规范打卡清单、边做边想自测与易错排雷。</p>' +
+      '<h1 class="page-title">上海初中化学 ' + CHEM.experiments.length + ' 大核心 3D 互动实验台（全员点亮）</h1>' +
+      '<p class="page-sub">全部 <strong>' + readyCount + ' / ' + CHEM.experiments.length + ' 个课标与上海操作考实验均已上线 Three.js 3D 沉浸实验台</strong>！每台均配备多工位/误差对照模拟、右上角实时传感器曲线或读数放大窗、<strong>「宏观 · 微观 · 符号」三视角联动卡</strong>与<strong>探索证据自动打卡（集齐自动点亮章节掌握度）</strong>。</p>' +
       '<div class="pill-row" style="margin-top:10px;">' +
-        '<span class="pill teal">⚡ 3D 沉浸实验台 ' + readyCount + ' 个</span>' +
-        '<span class="pill blue">🧭 12 套操作考步骤自检 &amp; 证据链推演</span>' +
-        '<span class="pill orange">🎯 配套真题闯关 + 错题本联动</span>' +
-        '<a class="pill" style="color:var(--teal);border-color:#99f6e4;background:var(--teal-soft);" href="#/learn">🧠 想先练化学式/离子微观？去概念建构课 →</a>' +
+        '<span class="pill teal">⚡ 3D 沉浸实验台 ' + readyCount + ' / ' + CHEM.experiments.length + ' 全满配</span>' +
+        '<span class="pill blue">🔬 宏观·微观·符号三重表征实时联动</span>' +
+        '<span class="pill orange">🎯 探索取证打卡 + 专项真题闯关</span>' +
+        '<a class="pill" style="color:var(--teal);border-color:#99f6e4;background:var(--teal-soft);" href="#/learn">🧠 想先练化学式/离子配对？去 2D 概念建构课 →</a>' +
       '</div>' +
     '</div>' +
 
@@ -43,7 +43,6 @@ CHEM.views.lab = function (root, param) {
         '<div class="seg" id="sort-seg">' +
           '<button class="active" data-s="domain">按知识主题</button>' +
           '<button data-s="book">按八/九年级教材顺序</button>' +
-          '<button data-s="ready-first">⚡ 3D 实验台优先</button>' +
         '</div>' +
         '<div class="pill-row" id="domain-filters"></div>' +
       '</div>' +

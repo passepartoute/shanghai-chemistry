@@ -477,6 +477,27 @@ CHEM.registerExperiment('solution-prep', {
       dropperG.position.y = 17.6 + Math.sin(nowSec * 2.5) * 0.18;
     });
 
+    ctx.initQuests([
+      { id: 'sp-std',  short: '满分平视装瓶贴签', label: '在左物右码 + 平视凹液面无失误状态下点击「装瓶贴标签」配出精准浓度' },
+      { id: 'sp-down', short: '透视俯视偏浓机理', label: '切换量筒为「俯视」视角，观察右上角视线穿透图验证“读大实少→浓度偏大”' },
+      { id: 'sp-rev',  short: '验证左码右物减法坑', label: '开启天平「左码右物」放反开关，验证动游码时 m(实) = m(码) − m(游)' }
+    ]);
+
+    var origSyncSp = syncVisualsAndInset;
+    syncVisualsAndInset = function () {
+      origSyncSp();
+      var r = computeActual();
+      if (S.bottled && Math.abs(r.diffPct) < 0.05) ctx.completeQuest('sp-std');
+      if (S.eyeMode === 'down') ctx.completeQuest('sp-down');
+      if (S.reversedPan) ctx.completeQuest('sp-rev');
+
+      ctx.setTriad({
+        macro: '天平称得固体 ' + r.pureSalt.toFixed(2) + ' g，量筒在【' + (S.eyeMode === 'level' ? '平视标准' : S.eyeMode === 'down' ? '俯视(读大实少)' : '仰视(读小实多)') + '】下实取水 ' + r.beakerWater.toFixed(1) + ' mL，烧杯内玻璃棒搅拌至无色透明均一溶液' + (S.bottled ? '，已装入细口试剂瓶贴妥标签。' : '。'),
+        micro: 'NaCl 晶体在水中解离为水合 Na⁺ 与水合 Cl⁻ 均匀分布在 H₂O 分子间；搅拌仅加快离子扩散速率。已混匀溶液具有均一性，装瓶洒出少量并不改变单位体积内离子与水分子比例！',
+        symbol: 'w(NaCl) = m(溶质) / [m(溶质) + m(水)] × 100% = ' + r.pureSalt.toFixed(2) + ' / (' + r.pureSalt.toFixed(2) + ' + ' + r.beakerWater.toFixed(1) + ') × 100% = ' + r.actualPct.toFixed(2) + '%（目标 ' + r.rc.pct + '%）'
+      });
+    };
+
     ctx.setHint('切换右侧「平视 / 俯视 / 仰视」观察右上角量筒凹液面穿透视线，或开启「左码右物」验证游码误差');
     syncVisualsAndInset();
     renderControls();
