@@ -182,12 +182,12 @@ CHEM.registerExperiment('metals-rust', {
     var labL = stage.addLabel('', function () {
       return S.station === 'acid' ? new T.Vector3(-5.0, 12.4, 0)
         : S.station === 'mid3' ? new T.Vector3(-5.8, 10.6, 0)
-        : new T.Vector3(-6.5, 12.8, 0);
+        : new T.Vector3(-7.2, 13.6, 0);
     }, 'orange');
     var labR = stage.addLabel('', function () {
       return S.station === 'acid' ? new T.Vector3(5.0, 12.4, 0)
         : S.station === 'mid3' ? new T.Vector3(5.8, 10.6, 0)
-        : new T.Vector3(3.2, 13.4, 0);
+        : new T.Vector3(4.2, 11.6, 2.2);
     }, 'teal');
 
     /* ---------- 右上角 m(H₂)-t 图像 / 对照矩阵放大窗 ---------- */
