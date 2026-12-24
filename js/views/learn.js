@@ -1,34 +1,41 @@
 /* =========================================================================
    视图：概念建构互动课堂（#/learn 或 #/learn/:lessonId）
-   彻底替代原教师备课「教学设计」，面向学生自学建构：
-   “别急着死记硬背，先亲手看见反应怎么发生。”
+   面向学生自学建构：“别急着死记硬背，先亲手看见反应怎么发生。”
    - 桌面端左侧粘性学习进度与章节导航 + 移动端顶部粘性章节选择器
-   - 7 节轻量 2D SVG / 微观粒子互动推导课：
+   - 10 节轻量 2D SVG / 微观粒子互动推导课：
      01 化学式写正确（化合价与交叉约简拼装器）
      02 看见酸碱性（指示剂点滴板与 pH 试纸润湿排坑）
      03 走进微观世界（中和反应宏-微-符三重表征）
      04 没现象也反应（酸性氧化物与碱 · 四步配平检验器）
      05 判断反应发生（复分解反应离子配对沙盒 · 含不反应反例）
      06 谁更活泼（金属活动性冒泡梯度与置换质量变化）
-     07 串成知识网（写反应四步法 & 可点击酸碱盐溶解性互动表）
+     07 读懂三条曲线（KNO₃ / NaCl / Ca(OH)₂ 溶解度曲线与降温结晶定量计算）
+     08 严控操作先后（CO 高温还原 CuO 防爆防毒防倒吸顺序沙盒）
+     09 压轴洗气拼装（“先验水后除水”与“长进短出”气体检验除杂挑战）
+     10 串成知识网（写反应四步法 & 可点击酸碱盐溶解性互动表）
    ========================================================================= */
 window.CHEM = window.CHEM || {};
 CHEM.views = CHEM.views || {};
+
+CHEM.lessonsMeta = [
+  { id: 'formula',        no: '01', short: '化学式写正确', sub: '化合价与交叉法',         chapters: ['c01', 'c02', 'c10'], quiz: 'formula',   kw: '化合价 交叉法 硫酸铝 亚铁 铁 括号 原子团' },
+  { id: 'indicator',      no: '02', short: '看见酸碱性',   sub: '指示剂与 pH 试纸',       chapters: ['c15'],               quiz: 'indicator', kw: '石蕊 酚酞 pH试纸 润湿误差 纯碱碳酸钠显碱性' },
+  { id: 'neutralization', no: '03', short: '走进微观世界', sub: '中和反应粒子消长',       chapters: ['c09', 'c16'],        quiz: 'indicator', kw: '中和反应 氢离子 氢氧根 水分子 溶质成分' },
+  { id: 'acid-oxide',     no: '04', short: '没现象也反应', sub: '酸性氧化物与碱',         chapters: ['c06', 'c12'],        quiz: 'salt',      kw: '二氧化碳 二氧化硫 三氧化硫 氢氧化钠变质 配平' },
+  { id: 'displacement',   no: '05', short: '判断反应发生', sub: '复分解离子沙盒',         chapters: ['c16'],               quiz: 'salt',      kw: '复分解 沉淀 气体 水 蓝色氢氧化铜 红褐色氢氧化铁 氯化银' },
+  { id: 'metal',          no: '06', short: '谁更活泼',     sub: '金属活动性与置换',       chapters: ['c18'],               quiz: 'metal',     kw: '金属活动性顺序 镁锌铁铜 浅绿色亚铁 湿法炼铜 三取中' },
+  { id: 'solubility',     no: '07', short: '读懂三条曲线', sub: '溶解度与降温结晶',       chapters: ['c13', 'c14'],        quiz: 'solution',  kw: '溶解度曲线 硝酸钾 氯化钠 熟石灰氢氧化钙 降温结晶 蒸发结晶 溶质质量分数 饱和溶液' },
+  { id: 'co-reduce',      no: '08', short: '严控操作先后', sub: 'CO还原CuO防爆防毒',      chapters: ['c03', 'c11', 'c17'], quiz: 'metal',     kw: '一氧化碳还原氧化铜 先通CO排空气 爆炸极限 尾气点燃 碳单质' },
+  { id: 'gas-purify',     no: '09', short: '压轴洗气拼装', sub: '先验水后除水·长进短出', chapters: ['c04', 'c05', 'c07', 'c08', 'c20'], quiz: 'gas', kw: '气体检验 气体除杂 无水硫酸铜验水 浓硫酸干燥 碳酸氢钠除HCl 长进短出' },
+  { id: 'summary',        no: '10', short: '串成知识网',   sub: '四步法与溶解性表',       chapters: ['c19', 'c20'],        quiz: 'all',       kw: '酸碱盐溶解性表 口诀 特征沉淀颜色 推断题四步法' }
+];
 
 CHEM.views.learn = function (root, targetLesson) {
   var ui = CHEM.ui;
   var esc = ui.esc;
   var chem = ui.chemHtml;
 
-  var LESSONS = [
-    { id: 'formula',        no: '01', short: '化学式写正确', sub: '化合价与交叉法',     chapters: ['c02', 'c10'], quiz: 'formula' },
-    { id: 'indicator',      no: '02', short: '看见酸碱性',   sub: '指示剂与 pH 试纸',   chapters: ['c15'],        quiz: 'indicator' },
-    { id: 'neutralization', no: '03', short: '走进微观世界', sub: '中和反应粒子消长',   chapters: ['c09', 'c16'], quiz: 'indicator' },
-    { id: 'acid-oxide',     no: '04', short: '没现象也反应', sub: '酸性氧化物与碱',     chapters: ['c06', 'c12'], quiz: 'salt' },
-    { id: 'displacement',   no: '05', short: '判断反应发生', sub: '复分解离子沙盒',     chapters: ['c16'],        quiz: 'salt' },
-    { id: 'metal',          no: '06', short: '谁更活泼',     sub: '金属活动性与置换',   chapters: ['c18'],        quiz: 'metal' },
-    { id: 'summary',        no: '07', short: '串成知识网',   sub: '四步法与溶解性表',   chapters: ['c13', 'c20'], quiz: 'all' }
-  ];
+  var LESSONS = CHEM.lessonsMeta;
 
   var activeLesson = LESSONS.some(function (l) { return l.id === targetLesson; }) ? targetLesson : 'formula';
 
@@ -134,7 +141,7 @@ CHEM.views.learn = function (root, targetLesson) {
       preColor: '#e0f2fe', postColor: '#e0f2fe', effect: 'ppt-white',
       preIons: ['Na⁺', 'Cl⁻', 'Ag⁺', 'NO₃⁻'],
       postIons: ['AgCl↓(白沉·不溶于酸)', 'Na⁺', 'NO₃⁻'],
-      eq: 'NaCl + AgNO₃ == AgCl↓ + NaNO₃',
+      eq: 'NaCl + AgNO₃ == AgCl₂?'.replace('AgCl₂?', 'AgCl↓ + NaNO₃'),
       phenom: '两杯无色溶液混合瞬间产生【白色凝乳状沉淀】AgCl↓，再滴加稀硝酸沉淀依然不溶解！'
     },
     {
@@ -158,7 +165,17 @@ CHEM.views.learn = function (root, targetLesson) {
   ];
   var stMetal = { idx: 2, medium: 'acid', immersed: false };
 
-  // 07 溶解性互动表选中格
+  // 07 溶解度三条典型曲线与降温结晶沙盒
+  var stCurve = { sol: 'kno3', temp: 60, mass: 90, caMass: 0.14 };
+
+  // 08 CO 高温还原 CuO 操作顺序防爆沙盒
+  // phase: 0 未开始, 1 已点尾气灯, 2 已通CO排尽空气, 3 正在高温加热反应, 4 已先熄喷灯停止加热, 5 冷却后停CO满分完成
+  var stCo = { phase: 0, tailOn: false, coOn: false, lampOn: false, doneCu: false, alertKind: 'info', alertTitle: '等待按安全规程操作…', alertDesc: '请思考：CO 具有【可燃性（混空气受热易爆炸）】与【剧毒性】。下方 5 个操作按钮应该按什么先后顺序点击？你也可以故意点错试一试会发生什么事故！' };
+
+  // 09 气体检验与除杂洗气拼装台
+  var stGas = { task: 'purify', t1: 'cuso4', t2: 'lime', p1: 'nahco3', p2: 'h2so4', dir: 'long-in', checked: false };
+
+  // 10 溶解性互动表选中格
   var stSolCell = { r: 4, c: 3 }; // 默认选中 BaSO₄（白色不溶于酸沉淀）
 
   /* ==================== 工具函数 ==================== */
@@ -196,10 +213,10 @@ CHEM.views.learn = function (root, targetLesson) {
       '<div class="learn-hero-copy">' +
         '<div class="eyebrow">2026 上海初中化学 · 学生自学建构课堂（沪科技版五四学制）</div>' +
         '<h1 class="learn-hero-title">别急着死记硬背，先亲手<span>看见反应</span>。</h1>' +
-        '<p class="page-sub">把初中化学最容易卡壳的化学式书写、指示剂盲区、中和微观离子、无现象反应与复分解判据拆成 <strong>7 节可动手操作的 2D 微实验</strong>。先预测 → 再动手 → 看懂微观本质 → 闯关巩固。</p>' +
+        '<p class="page-sub">把上海初中化学最易失分的化合价写式、指示剂盲区、中和微观粒子、无现象反应、复分解判据、溶解度曲线、CO还原防爆与洗气除杂拆成 <strong>10 节可动手操作的 2D 微实验</strong>。先预测 → 再动手 → 看懂本质 → 闯关巩固。</p>' +
         '<div class="pill-row" style="margin-top:12px;">' +
           '<button type="button" class="btn teal" id="btn-hero-start">从第 01 课开始推导 ↓</button>' +
-          '<a class="btn primary" href="#/quiz">🎯 直接去闯关自测（48 题）→</a>' +
+          '<a class="btn primary" href="#/quiz">🎯 直接去闯关自测（80 题）→</a>' +
           '<a class="btn" href="#/map">🗺️ 查看 20 模块依赖地图</a>' +
         '</div>' +
       '</div>' +
@@ -222,7 +239,7 @@ CHEM.views.learn = function (root, targetLesson) {
     /* 移动端粘性章节选择栏 */
     '<div class="learn-mobile-bar" id="learn-mobile-bar"></div>' +
 
-    /* 主体双栏：左侧粘性进度导航 + 右侧 7 节互动建构课 */
+    /* 主体双栏：左侧粘性进度导航 + 右侧 10 节互动建构课 */
     '<div class="learn-layout">' +
       '<aside class="card learn-sidebar" id="learn-sidebar" aria-label="概念建构课章节"></aside>' +
       '<div class="learn-stream">' +
@@ -232,6 +249,9 @@ CHEM.views.learn = function (root, targetLesson) {
         '<section class="card learn-card" id="lesson-acid-oxide"></section>' +
         '<section class="card learn-card" id="lesson-displacement"></section>' +
         '<section class="card learn-card" id="lesson-metal"></section>' +
+        '<section class="card learn-card" id="lesson-solubility"></section>' +
+        '<section class="card learn-card" id="lesson-co-reduce"></section>' +
+        '<section class="card learn-card" id="lesson-gas-purify"></section>' +
         '<section class="card learn-card" id="lesson-summary"></section>' +
       '</div>' +
     '</div>';
@@ -1022,7 +1042,513 @@ CHEM.views.learn = function (root, targetLesson) {
     bindLessonFooter(box, LESSONS[5]);
   }
 
-  /* ==================== 第 07 课：写反应四步法 & 互动酸碱盐溶解性速查表 ==================== */
+  /* ==================== 第 07 课：三条溶解度曲线与降温结晶定量沙盒 ==================== */
+  function kno3S(t) { return Math.round(13.3 + 0.45 * t + 0.0215 * t * t); }
+  function naclS(t) { return +(35.7 + 0.033 * t).toFixed(1); }
+  function caoh2S(t) { return +(0.185 - 0.0014 * t).toFixed(3); }
+
+  function renderLessonSolubility() {
+    var box = root.querySelector('#lesson-solubility');
+    var T = stCurve.temp;
+    var isCa = stCurve.sol === 'caoh2';
+    var S = stCurve.sol === 'kno3' ? kno3S(T) : stCurve.sol === 'nacl' ? naclS(T) : caoh2S(T);
+    var putM = isCa ? stCurve.caMass : stCurve.mass;
+    var dissolved = Math.min(putM, S);
+    var undissolved = Math.max(0, +(putM - dissolved).toFixed(3));
+    var isSat = putM >= S - 1e-6;
+    var solTotal = +(100 + dissolved).toFixed(isCa ? 3 : 1);
+    var massPct = +((dissolved / solTotal) * 100).toFixed(isCa ? 2 : 1);
+
+    // SVG 坐标映射：T 0~80 -> x 46~314；S 0~190 -> y 182~24
+    function tx(t) { return +(46 + (t / 80) * 268).toFixed(1); }
+    function sy(s) { return +(182 - (Math.min(195, s) / 195) * 158).toFixed(1); }
+
+    var ptsK = [], ptsN = [], ptsC = [];
+    for (var tt = 0; tt <= 80; tt += 5) {
+      ptsK.push(tx(tt) + ',' + sy(kno3S(tt)));
+      ptsN.push(tx(tt) + ',' + sy(naclS(tt)));
+      // 熟石灰微溶（0.07~0.19g），在主坐标系按 ×300 示意反常下降趋势并明确标注
+      ptsC.push(tx(tt) + ',' + sy(caoh2S(tt) * 300));
+    }
+
+    var curX = tx(T);
+    var curSY = sy(isCa ? S * 300 : S);
+    var curMY = sy(isCa ? putM * 300 : putM);
+    var solName = stCurve.sol === 'kno3' ? 'KNO₃（陡升型）' : stCurve.sol === 'nacl' ? 'NaCl（平缓型）' : 'Ca(OH)₂（反常下降型！）';
+
+    box.innerHTML =
+      '<div class="learn-card-head">' +
+        '<span class="lesson-badge">07 · 读懂三条曲线</span>' +
+        '<h2>溶解度曲线与结晶选择：为什么 KNO₃ 用降温结晶，而熟石灰升温反而变浑浊？</h2>' +
+        '<p class="muted">拖动下方<strong>温度</strong>与<strong>向 100 g 水中投入溶质质量</strong>滑块，实时观察坐标点在曲线上方（饱和有余晶）还是下方（不饱和），以及避开“未溶固体不能算进溶液质量”的高频计算陷阱！</p>' +
+      '</div>' +
+
+      '<div class="learn-split">' +
+        '<div>' +
+          '<div class="ctrl-group-label">① 选择典型溶质（上海中考必考三剑客）</div>' +
+          '<div class="seg" style="display:flex;width:100%;margin-bottom:11px;">' +
+            '<button type="button" style="flex:1;" class="' + (stCurve.sol === 'kno3' ? 'active' : '') + '" data-csol="kno3">KNO₃ 陡升</button>' +
+            '<button type="button" style="flex:1;" class="' + (stCurve.sol === 'nacl' ? 'active' : '') + '" data-csol="nacl">NaCl 平缓</button>' +
+            '<button type="button" style="flex:1;" class="' + (stCurve.sol === 'caoh2' ? 'active' : '') + '" data-csol="caoh2">Ca(OH)₂ 下降</button>' +
+          '</div>' +
+
+          '<div class="panel-sec" style="background:#f8fafc;">' +
+            '<div class="ctrl-row">' +
+              '<span>溶液温度</span>' +
+              '<div class="slider-wrap">' +
+                '<input type="range" id="curve-t" min="10" max="80" step="5" value="' + T + '" />' +
+                '<output>' + T + ' °C</output>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ctrl-row">' +
+              '<span>投入溶质</span>' +
+              '<div class="slider-wrap">' +
+                (isCa
+                  ? '<input type="range" id="curve-m" min="0.06" max="0.22" step="0.01" value="' + putM + '" /><output>' + putM.toFixed(2) + ' g</output>'
+                  : '<input type="range" id="curve-m" min="15" max="150" step="5" value="' + putM + '" /><output>' + putM + ' g</output>') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn small teal" id="btn-cool-20">❄️ 一键降温至 20°C 看析晶</button>' +
+              '<button type="button" class="btn small" id="btn-heat-70">🔥 一键升温至 70°C 看变化</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="atom-checks">' +
+            '<div class="atom-check ok">当前溶解度 S<br><strong>' + S + ' g / 100g水</strong></div>' +
+            '<div class="atom-check ' + (isSat ? 'ok' : '') + '">' + (isSat ? '● 饱和溶液' : '○ 不饱和溶液') + '<br><strong>' + (undissolved > 0 ? ('杯底余 ' + undissolved + ' g') : '全部溶解无余晶') + '</strong></div>' +
+            '<div class="atom-check">实际溶液质量<br><strong>' + solTotal + ' g</strong></div>' +
+            '<div class="atom-check ok">溶质质量分数 w<br><strong>' + massPct + '%</strong></div>' +
+          '</div>' +
+
+          '<div class="callout" style="margin-top:11px;">' +
+            (stCurve.sol === 'kno3'
+              ? '<strong>🎯 提纯策略：</strong>KNO₃ 溶解度随温度陡升——若 KNO₃ 中混有少量 NaCl，采用<strong>【降温结晶 / 冷却热饱和溶液】</strong>即可让 KNO₃ 大量析出！'
+              : stCurve.sol === 'nacl'
+              ? '<strong>🎯 提纯策略：</strong>NaCl 溶解度受温度影响极小——海水晒盐或 NaCl 中混有少量 KNO₃，必须采用<strong>【蒸发结晶】</strong>！'
+              : '<strong>⚠️ 反常陷阱：</strong>熟石灰 Ca(OH)₂ 溶解度随温度升高反而<strong>减小</strong>！把饱和澄清石灰水升温会析出固体变浑浊；想把不饱和石灰水变饱和可<strong>升温或加生石灰 CaO</strong>！') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="svg-stage-box">' +
+          '<svg viewBox="0 0 340 216" width="340" height="216" aria-label="三条典型物质溶解度曲线">' +
+            /* 网格与坐标轴 */
+            '<line x1="46" y1="182" x2="322" y2="182" stroke="#334155" stroke-width="1.8"/>' +
+            '<line x1="46" y1="182" x2="46" y2="18" stroke="#334155" stroke-width="1.8"/>' +
+            [0, 20, 40, 60, 80].map(function (tk) {
+              var x = tx(tk);
+              return '<line x1="' + x + '" y1="182" x2="' + x + '" y2="24" stroke="#e2e8f0" stroke-dasharray="3,3"/>' +
+                     '<text x="' + x + '" y="196" text-anchor="middle" font-size="10.5" fill="#475569">' + tk + '°C</text>';
+            }).join('') +
+            [50, 100, 150].map(function (sk) {
+              var y = sy(sk);
+              return '<line x1="46" y1="' + y + '" x2="316" y2="' + y + '" stroke="#e2e8f0" stroke-dasharray="3,3"/>' +
+                     '<text x="41" y="' + (y + 3.5) + '" text-anchor="end" font-size="10" fill="#475569">' + sk + 'g</text>';
+            }).join('') +
+            '<text x="16" y="20" font-size="10" font-weight="700" fill="#334155">S / g</text>' +
+
+            /* 三条溶解度曲线 */
+            '<polyline fill="none" stroke="#0d9488" stroke-width="' + (stCurve.sol === 'kno3' ? '3.2' : '1.8') + '" opacity="' + (stCurve.sol === 'kno3' ? '1' : '0.45') + '" points="' + ptsK.join(' ') + '"/>' +
+            '<text x="270" y="34" font-size="11" font-weight="800" fill="#0d9488">KNO₃</text>' +
+
+            '<polyline fill="none" stroke="#2563eb" stroke-width="' + (stCurve.sol === 'nacl' ? '3.2' : '1.8') + '" opacity="' + (stCurve.sol === 'nacl' ? '1' : '0.45') + '" points="' + ptsN.join(' ') + '"/>' +
+            '<text x="282" y="145" font-size="11" font-weight="800" fill="#2563eb">NaCl</text>' +
+
+            '<polyline fill="none" stroke="#d97706" stroke-dasharray="5,3" stroke-width="' + (stCurve.sol === 'caoh2' ? '3' : '1.7') + '" opacity="' + (stCurve.sol === 'caoh2' ? '1' : '0.55') + '" points="' + ptsC.join(' ') + '"/>' +
+            '<text x="198" y="173" font-size="10" font-weight="800" fill="#b45309">Ca(OH)₂(×300示意·升温下降)</text>' +
+
+            /* 当前温度参考竖线与状态点 */
+            '<line x1="' + curX + '" y1="182" x2="' + curX + '" y2="24" stroke="#94a3b8" stroke-dasharray="2,2"/>' +
+            (undissolved > 0
+              ? '<line x1="' + curX + '" y1="' + curMY + '" x2="' + curX + '" y2="' + curSY + '" stroke="#dc2626" stroke-width="3.2"/>'
+              : '') +
+            '<circle cx="' + curX + '" cy="' + curSY + '" r="4.5" fill="#0f172a"/>' +
+            '<circle cx="' + curX + '" cy="' + curMY + '" r="6" fill="' + (isSat ? '#dc2626' : '#0284c7') + '" stroke="#fff" stroke-width="1.6"/>' +
+          '</svg>' +
+
+          '<div class="phenom-card revealed">' +
+            '<strong>' + esc(solName) + ' @ ' + T + '°C：投入 ' + putM + ' g → 已溶 ' + dissolved + ' g' + (undissolved > 0 ? ('，析出/未溶 ' + undissolved + ' g') : '（仍可继续溶解 ' + (+(S - dissolved).toFixed(3)) + ' g）') + '</strong>' +
+            '<p>⚠️ 计算防坑：100 g 水中加 ' + putM + ' g 该溶质，溶液总质量是 <strong>100 + ' + dissolved + ' = ' + solTotal + ' g</strong>' + (undissolved > 0 ? ('（绝不是 ' + (+(100 + putM).toFixed(2)) + ' g！未溶解的 ' + undissolved + ' g 固体不属于溶液！）') : '。') + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      lessonFooterHtml(LESSONS[6]);
+
+    box.querySelectorAll('[data-csol]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        stCurve.sol = b.dataset.csol;
+        renderLessonSolubility();
+      });
+    });
+    box.querySelector('#curve-t').addEventListener('input', function (e) {
+      stCurve.temp = +e.target.value;
+      renderLessonSolubility();
+    });
+    box.querySelector('#curve-m').addEventListener('input', function (e) {
+      if (isCa) stCurve.caMass = +e.target.value;
+      else stCurve.mass = +e.target.value;
+      renderLessonSolubility();
+    });
+    box.querySelector('#btn-cool-20').addEventListener('click', function () {
+      stCurve.temp = 20;
+      renderLessonSolubility();
+    });
+    box.querySelector('#btn-heat-70').addEventListener('click', function () {
+      stCurve.temp = 70;
+      renderLessonSolubility();
+    });
+    bindLessonFooter(box, LESSONS[6]);
+  }
+
+  /* ==================== 第 08 课：CO 还原 CuO 操作先后防爆防毒沙盒 ==================== */
+  function renderLessonCoReduce() {
+    var box = root.querySelector('#lesson-co-reduce');
+    var powderHex = stCo.doneCu ? '#c2410c' : '#1e293b';
+    var powderTxt = stCo.doneCu ? '紫红色 Cu' : '黑色 CuO';
+    var limeFill  = stCo.doneCu ? '#e2e8f0' : '#e0f2fe';
+    var limeOpacity = stCo.doneCu ? '0.95' : '0.68';
+
+    box.innerHTML =
+      '<div class="learn-card-head">' +
+        '<span class="lesson-badge">08 · 严控操作先后</span>' +
+        '<h2>一氧化碳高温还原氧化铜：为什么顺序错了会爆炸、中毒或白做？</h2>' +
+        '<p class="muted">实验室用 CO 还原 CuO 是上海中考考查<strong>实验安全顺序</strong>的头号母题。请按正确安全逻辑依次点击下方 5 步操作（故意点错也能直观看到爆炸/中毒/重新氧化原因）！</p>' +
+      '</div>' +
+
+      '<div class="learn-split">' +
+        '<div>' +
+          '<div class="ctrl-group-label">① 亲手操作实验台（试试你能否一次零事故通关）</div>' +
+          '<div class="sol-card-grid">' +
+            '<button type="button" class="sol-pick-btn ' + (stCo.tailOn ? 'active' : '') + '" data-co-act="tail">' +
+              '<span>🔥 动作 A：点燃末端尾气处理酒精灯</span>' +
+              '<span class="pill ' + (stCo.tailOn ? 'teal' : '') + '">' + (stCo.tailOn ? '已点燃' : '待操作') + '</span>' +
+            '</button>' +
+            '<button type="button" class="sol-pick-btn ' + (stCo.coOn ? 'active' : '') + '" data-co-act="co-start">' +
+              '<span>💨 动作 B：通入纯净 CO 排尽装置内空气</span>' +
+              '<span class="pill ' + (stCo.coOn ? 'teal' : '') + '">' + (stCo.coOn ? '通气中' : '待操作') + '</span>' +
+            '</button>' +
+            '<button type="button" class="sol-pick-btn ' + (stCo.lampOn ? 'active' : '') + '" data-co-act="heat-start">' +
+              '<span>🔦 动作 C：点燃酒精喷灯高温加热 CuO</span>' +
+              '<span class="pill ' + (stCo.lampOn ? 'orange' : '') + '">' + (stCo.lampOn ? '加热中' : '待操作') + '</span>' +
+            '</button>' +
+            '<button type="button" class="sol-pick-btn ' + (stCo.phase >= 4 ? 'active' : '') + '" data-co-act="heat-stop">' +
+              '<span>🛑 动作 D：反应完全后，熄灭酒精喷灯停热</span>' +
+              '<span class="pill ' + (stCo.phase >= 4 ? 'teal' : '') + '">' + (stCo.phase >= 4 ? '已熄灯' : '待操作') + '</span>' +
+            '</button>' +
+            '<button type="button" class="sol-pick-btn ' + (stCo.phase === 5 ? 'active' : '') + '" data-co-act="co-stop">' +
+              '<span>❄️ 动作 E：待玻璃管冷却至室温后，停止通 CO</span>' +
+              '<span class="pill ' + (stCo.phase === 5 ? 'teal' : '') + '">' + (stCo.phase === 5 ? '圆满完成' : '待操作') + '</span>' +
+            '</button>' +
+          '</div>' +
+
+          '<button type="button" class="btn small block" style="margin-top:9px;" id="btn-co-reset">↺ 重置装置重新演练</button>' +
+
+          '<div class="callout ' + (stCo.alertKind === 'bad' ? '' : 'teal') + '" style="margin-top:10px;' + (stCo.alertKind === 'bad' ? 'background:var(--red-soft);border-color:#fda4af;color:#9f1239;' : '') + '">' +
+            '<strong>' + esc(stCo.alertTitle) + '</strong><br>' +
+            '<span>' + chem(stCo.alertDesc) + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="svg-stage-box">' +
+          '<svg viewBox="0 0 356 188" width="356" height="188" aria-label="一氧化碳还原氧化铜整套装置">' +
+            /* 进气箭头 */
+            '<text x="10" y="60" font-size="11.5" font-weight="800" fill="' + (stCo.coOn ? '#0284c7' : '#94a3b8') + '">CO→</text>' +
+            /* 硬质玻璃管 */
+            '<rect x="44" y="48" width="136" height="18" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2"/>' +
+            /* 管内 CuO / Cu 粉末 */
+            '<ellipse cx="112" cy="60" rx="34" ry="5" fill="' + powderHex + '" style="transition:fill 0.4s;"/>' +
+            '<text x="112" y="41" text-anchor="middle" font-size="11" font-weight="800" fill="' + powderHex + '">' + powderTxt + '</text>' +
+
+            /* 玻璃管下方酒精喷灯 */
+            '<rect x="94" y="114" width="36" height="34" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>' +
+            '<rect x="107" y="102" width="10" height="12" fill="#64748b"/>' +
+            (stCo.lampOn
+              ? '<path d="M112,67 Q99,86 106,102 L118,102 Q125,86 112,67 Z" fill="#f97316" opacity="0.9"/>' +
+                '<path d="M112,75 Q106,88 109,102 L115,102 Q118,88 112,75 Z" fill="#fde047"/>'
+              : '') +
+            '<text x="112" y="162" text-anchor="middle" font-size="10.5" fill="#475569">酒精喷灯</text>' +
+
+            /* 导管连入澄清石灰水洗气瓶（长进短出） */
+            '<path d="M180,57 L214,57 L214,132" fill="none" stroke="#334155" stroke-width="2"/>' +
+            '<rect x="198" y="84" width="54" height="66" rx="7" fill="#fff" stroke="#334155" stroke-width="2"/>' +
+            '<rect x="200" y="104" width="50" height="44" rx="5" fill="' + limeFill + '" opacity="' + limeOpacity + '"/>' +
+            (stCo.doneCu ? '<text x="225" y="130" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">变浑浊!</text>' : '') +
+            '<text x="225" y="163" text-anchor="middle" font-size="10.5" fill="#475569">澄清石灰水</text>' +
+
+            /* 短出导管至尾气尖嘴与尾气酒精灯 */
+            '<path d="M238,96 L238,57 L296,57" fill="none" stroke="#334155" stroke-width="2"/>' +
+            /* 尾气蓝色火焰 */
+            (stCo.tailOn
+              ? '<path d="M304,41 Q296,52 301,60 Q309,53 304,41 Z" fill="' + (stCo.coOn ? '#38bdf8' : '#fb923c') + '"/>'
+              : '') +
+            '<rect x="290" y="114" width="30" height="34" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>' +
+            '<line x1="305" y1="114" x2="305" y2="104" stroke="#334155" stroke-width="2"/>' +
+            (stCo.tailOn ? '<circle cx="305" cy="99" r="5" fill="#fb923c"/>' : '') +
+            '<text x="305" y="163" text-anchor="middle" font-size="10.5" fill="#475569">尾气点燃</text>' +
+
+            /* 事故高亮横幅 */
+            (stCo.alertKind === 'bad'
+              ? '<rect x="32" y="8" width="292" height="22" rx="6" fill="#fee2e2" stroke="#ef4444"/>' +
+                '<text x="178" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">' + esc(stCo.alertTitle) + '</text>'
+              : '') +
+          '</svg>' +
+
+          '<div class="phenom-card ' + (stCo.doneCu ? 'revealed' : '') + '">' +
+            '<strong>' + chem('CO + CuO ==(△) Cu + CO₂') + '（注意：CO₂ 后不标 ↑！）</strong>' +
+            '<p>满分口诀：<strong>“尾气先点防中毒；CO 早出晚归，喷灯迟到早退！”</strong>——开始时先通 CO 排空气防爆炸；结束时先熄喷灯继续通 CO 至冷却，防灼热铜被空气重新氧化变黑并防石灰水倒吸！</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      lessonFooterHtml(LESSONS[7]);
+
+    box.querySelectorAll('[data-co-act]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var act = btn.getAttribute('data-co-act');
+        if (act === 'tail') {
+          stCo.tailOn = true;
+          if (stCo.phase === 0) stCo.phase = 1;
+          stCo.alertKind = 'ok';
+          stCo.alertTitle = '✓ 第 1 步正确：已点燃尾气处理酒精灯';
+          stCo.alertDesc = 'CO 无色无味但剧毒！提前点好尾气灯（或系好收集气球），接下来通入的 CO 就不会外泄污染空气（2CO + O₂ ==(点燃) 2CO₂，蓝色火焰）。';
+        } else if (act === 'co-start') {
+          if (!stCo.tailOn) {
+            stCo.alertKind = 'bad';
+            stCo.alertTitle = '☠️ 剧毒外泄警告：还没点尾气处理灯就通 CO！';
+            stCo.alertDesc = '未反应的剧毒 CO 直接从末端排进实验室空气！请先点击【动作 A：点燃末端尾气处理酒精灯】或系好尾气气球。';
+          } else {
+            stCo.coOn = true;
+            if (stCo.phase < 2) stCo.phase = 2;
+            stCo.alertKind = 'ok';
+            stCo.alertTitle = '✓ 第 2 步正确：先通纯净 CO 排尽玻璃管内空气';
+            stCo.alertDesc = '末端尾气烧出蓝色火焰，装置内空气已被排净，消除爆炸隐患！现在可以点击【动作 C】点燃喷灯加热了。';
+          }
+        } else if (act === 'heat-start') {
+          if (!stCo.coOn) {
+            stCo.alertKind = 'bad';
+            stCo.alertTitle = '💥 爆炸事故！未排尽空气就直接高温加热！';
+            stCo.alertDesc = '硬质玻璃管内残留空气，可燃性气体 CO 与空气混合受热达到爆炸极限会发生爆炸！必须先通 CO 排尽空气再点灯！';
+          } else {
+            stCo.lampOn = true;
+            stCo.doneCu = true;
+            stCo.phase = 3;
+            stCo.alertKind = 'ok';
+            stCo.alertTitle = '✓ 第 3 步反应发生：黑变紫红 + 石灰水变浑浊！';
+            stCo.alertDesc = '观察右侧装置：玻璃管内黑色 CuO 逐渐变为紫红色 Cu，洗气瓶中澄清石灰水变浑浊（CO₂ + Ca(OH)₂ == CaCO₃↓ + H₂O）。接下来思考结束时先关哪个？';
+          }
+        } else if (act === 'heat-stop') {
+          if (stCo.phase < 3) {
+            stCo.alertKind = 'bad';
+            stCo.alertTitle = '⚠️ 还没开始加热反应呢！';
+            stCo.alertDesc = '请先按顺序完成尾气处理 → 通 CO 排空气 → 点燃喷灯加热反应。';
+          } else {
+            stCo.lampOn = false;
+            stCo.phase = 4;
+            stCo.alertKind = 'ok';
+            stCo.alertTitle = '✓ 第 4 步正确：先熄灭酒精喷灯，保持继续通 CO！';
+            stCo.alertDesc = '“喷灯早退”！此时刚生成的紫红色铜还处于高温灼热状态，继续通 CO 既能防止石灰水倒吸炸裂玻璃管，又能隔绝空气防止灼热铜被重新氧化！';
+          }
+        } else if (act === 'co-stop') {
+          if (stCo.lampOn || stCo.phase === 3) {
+            stCo.alertKind = 'bad';
+            stCo.alertTitle = '⚠️ 前功尽弃 & 倒吸危险：还没熄灯冷却就先停了 CO！';
+            stCo.alertDesc = '先停 CO 会导致管内压强骤降，澄清石灰水倒吸炸裂热玻璃管；且空气趁虚而入，把灼热的紫红色 Cu 又重新氧化成黑色 CuO（2Cu + O₂ ==(△) 2CuO）！';
+          } else if (stCo.phase < 3) {
+            stCo.alertKind = 'bad';
+            stCo.alertTitle = '⚠️ 实验尚未完成，请先按规程完成还原反应';
+            stCo.alertDesc = '记住顺序：点尾气灯 → 通 CO 排空气 → 点喷灯加热 → 熄喷灯冷却 → 停通 CO。';
+          } else {
+            stCo.coOn = false;
+            stCo.tailOn = false;
+            stCo.phase = 5;
+            stCo.alertKind = 'ok';
+            stCo.alertTitle = '🎉 零事故满分通关！你已彻底掌握 CO 还原安全逻辑！';
+            stCo.alertDesc = '全程严守“尾气先点，CO 早出晚归，喷灯迟到早退”，成功制得纯净紫红色铜！';
+          }
+        }
+        renderLessonCoReduce();
+      });
+    });
+    box.querySelector('#btn-co-reset').addEventListener('click', function () {
+      stCo = { phase: 0, tailOn: false, coOn: false, lampOn: false, doneCu: false, alertKind: 'info', alertTitle: '已重置，请重新按安全规程操作', alertDesc: '顺序提示：① 点尾气灯 → ② 通 CO 排空气 → ③ 点喷灯加热 → ④ 熄喷灯 → ⑤ 冷却后停 CO。' };
+      renderLessonCoReduce();
+    });
+    bindLessonFooter(box, LESSONS[7]);
+  }
+
+  /* ==================== 第 09 课：气体检验与除杂洗气拼装台 ==================== */
+  var TEST_REAGENTS = [
+    { id: 'cuso4', name: '白色无水 CuSO₄ 干燥管', short: '无水 CuSO₄', kind: 'tube', color: '#f8fafc', activeColor: '#3b82f6' },
+    { id: 'lime',  name: '澄清石灰水洗气瓶',       short: '澄清石灰水', kind: 'bottle', color: '#e0f2fe', activeColor: '#e2e8f0' }
+  ];
+  var PURIFY_REAGENTS = [
+    { id: 'nahco3', name: '饱和 NaHCO₃ 溶液', short: '饱和 NaHCO₃', color: '#e0f2fe' },
+    { id: 'naoh',   name: 'NaOH 氢氧化钠溶液', short: 'NaOH 溶液',   color: '#fae8ff' },
+    { id: 'h2so4',  name: '浓硫酸（吸水性）',  short: '浓 H₂SO₄',    color: '#fef3c7' },
+    { id: 'agno3',  name: 'AgNO₃ 溶液',        short: 'AgNO₃ 溶液',  color: '#f1f5f9' }
+  ];
+
+  function evaluateGasPipeline() {
+    if (stGas.task === 'test') {
+      if (stGas.t1 === stGas.t2) {
+        return { ok: false, title: '❌ 两站选了同一种试剂，漏检了另一种气体！', desc: '需要同时选用【白色无水 CuSO₄（遇水变蓝）】检验 H₂O，以及【澄清石灰水（变浑浊）】检验 CO₂。' };
+      }
+      if (stGas.t1 === 'lime' && stGas.t2 === 'cuso4') {
+        return { ok: false, title: '❌ 经典顺序掉坑：先通澄清石灰水，后验水就作废了！', desc: '气体从澄清石灰水（水溶液！）里冒出来一定会带出水蒸气，后面无水 CuSO₄ 变蓝根本分不清是原混合气体里的水，还是刚从石灰水里带出来的水！记住：<strong>检验水在最先！</strong>' };
+      }
+      if (stGas.dir !== 'long-in') {
+        return { ok: false, title: '❌ 洗气瓶导管接反了（短进长出把石灰水压出去了）！', desc: '气体通入液体洗气/检验时必须<strong>“长进短出”</strong>，让气体深入液面下充分接触反应！' };
+      }
+      return { ok: true, title: '✅ 满分检验方案：先过无水 CuSO₄ 变蓝验水，再“长进短出”通澄清石灰水变浑浊验 CO₂！', desc: '严守铁律<strong>“检验水在最先”</strong>（CuSO₄ + 5H₂O == CuSO₄·5H₂O 白色变蓝色），互不干扰，证据链严丝合缝！' };
+    } else {
+      if (stGas.p1 === 'naoh' || stGas.p2 === 'naoh') {
+        return { ok: false, title: '❌ 违反除杂“不减”原则：NaOH 把主角 CO₂ 也一起吃掉了！', desc: '2NaOH + CO₂ == Na₂CO₃ + H₂O！除 CO₂ 中的 HCl 绝对禁用 NaOH，应选<strong>饱和 NaHCO₃ 溶液</strong>（NaHCO₃ + HCl == NaCl + H₂O + CO₂↑）。' };
+      }
+      if (stGas.dir !== 'long-in') {
+        return { ok: false, title: '❌ 洗气瓶接成了“短进长出”，把洗气液直接压喷出瓶外了！', desc: '洗气除杂与浓硫酸干燥洗气瓶都必须遵循<strong>“长进短出”</strong>（只有排水法收集气体才是短进长出）！' };
+      }
+      if (stGas.p1 === 'h2so4' && stGas.p2 === 'nahco3') {
+        return { ok: false, title: '❌ 顺序颠倒白干燥了：先过浓硫酸除水，后过水溶液又湿了！', desc: '气体从饱和 NaHCO₃ 水溶液出来又会重新带出水蒸气！记住：<strong>“除去水在最后”</strong>——必须先除 HCl，最后用浓硫酸干燥收尾！' };
+      }
+      if (stGas.p1 !== 'nahco3' || stGas.p2 !== 'h2so4') {
+        return { ok: false, title: '⚠️ 试剂搭配未达最优：需同时彻底除去 HCl 和水蒸气且不引新杂', desc: '第 1 站应选【饱和 NaHCO₃ 溶液】精准将 HCl 转化为 CO₂，第 2 站选【浓硫酸】吸水干燥收尾！' };
+      }
+      return { ok: true, title: '✅ 满分除杂方案：先过饱和 NaHCO₃ 除 HCl，最后过浓硫酸除水，全程“长进短出”！', desc: '完美契合上海中考压轴十二字真言：<strong>“不增不减易分，验水最先、除水最后！”</strong>' };
+    }
+  }
+
+  function renderWashStationSvg(x, label, isDryTube, liqColor, isLongIn, activeBlue, pushedOut) {
+    if (isDryTube) {
+      return '<g>' +
+        '<rect x="' + x + '" y="56" width="84" height="30" rx="12" fill="' + (activeBlue ? '#60a5fa' : '#f8fafc') + '" stroke="#334155" stroke-width="2"/>' +
+        '<text x="' + (x + 42) + '" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + (activeBlue ? '#fff' : '#334155') + '">' + (activeBlue ? '无水CuSO₄变蓝' : '白色无水CuSO₄') + '</text>' +
+        '<text x="' + (x + 42) + '" y="106" text-anchor="middle" font-size="10.5" fill="#475569">' + esc(label) + '</text>' +
+      '</g>';
+    }
+    var leftTubeY = isLongIn ? 132 : 84;
+    var rightTubeY = isLongIn ? 84 : 132;
+    return '<g>' +
+      '<rect x="' + (x + 12) + '" y="68" width="64" height="76" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>' +
+      '<rect x="' + (x + 14) + '" y="98" width="60" height="44" rx="6" fill="' + liqColor + '" opacity="0.88"/>' +
+      /* 左进导管与右出导管 */
+      '<line x1="' + (x + 28) + '" y1="48" x2="' + (x + 28) + '" y2="' + leftTubeY + '" stroke="#334155" stroke-width="2.2"/>' +
+      '<line x1="' + (x + 60) + '" y1="48" x2="' + (x + 60) + '" y2="' + rightTubeY + '" stroke="#334155" stroke-width="2.2"/>' +
+      (pushedOut ? '<text x="' + (x + 44) + '" y="91" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">液体被压出!</text>' : '') +
+      '<text x="' + (x + 44) + '" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">' + esc(label) + '</text>' +
+    '</g>';
+  }
+
+  function renderLessonGasPurify() {
+    var box = root.querySelector('#lesson-gas-purify');
+    var isTest = stGas.task === 'test';
+    var list = isTest ? TEST_REAGENTS : PURIFY_REAGENTS;
+    var s1Id = isTest ? stGas.t1 : stGas.p1;
+    var s2Id = isTest ? stGas.t2 : stGas.p2;
+    var r1 = list.find(function (r) { return r.id === s1Id; }) || list[0];
+    var r2 = list.find(function (r) { return r.id === s2Id; }) || list[1];
+    var verdict = evaluateGasPipeline();
+    var isLong = stGas.dir === 'long-in';
+    var pushed = stGas.checked && !isLong;
+
+    box.innerHTML =
+      '<div class="learn-card-head">' +
+        '<span class="lesson-badge">09 · 压轴洗气拼装</span>' +
+        '<h2>气体检验与除杂组装台：亲手验证“检验水在最先，除去水在最后”</h2>' +
+        '<p class="muted">上海中考实验压轴题常考洗气瓶连接顺序与导管进出方向。切换下方两大高频任务，自选第 1 站、第 2 站试剂与导管接法，通气实测你的方案能否拿满分！</p>' +
+      '</div>' +
+
+      '<div class="seg" style="display:flex;width:100%;margin-bottom:14px;">' +
+        '<button type="button" style="flex:1;" class="' + (!isTest ? 'active' : '') + '" data-gtask="purify">任务 A：除杂干燥 — 除去 CO₂ 中的 HCl 和水蒸气</button>' +
+        '<button type="button" style="flex:1;" class="' + (isTest ? 'active' : '') + '" data-gtask="test">任务 B：混合检验 — 证明气体中同时含 H₂O 和 CO₂</button>' +
+      '</div>' +
+
+      '<div class="learn-split">' +
+        '<div>' +
+          '<div class="ctrl-group-label">① 拼装第 1 站与第 2 站装置试剂（气流从左 → 右）</div>' +
+          '<div class="panel-sec" style="background:#f8fafc;">' +
+            '<div class="ctrl-row">' +
+              '<span>第 1 站</span>' +
+              '<select id="gas-s1" style="padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-weight:700;">' +
+                list.map(function (r) { return '<option value="' + r.id + '"' + (r.id === s1Id ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+            '<div class="ctrl-row">' +
+              '<span>第 2 站</span>' +
+              '<select id="gas-s2" style="padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-weight:700;">' +
+                list.map(function (r) { return '<option value="' + r.id + '"' + (r.id === s2Id ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+            '<div class="ctrl-row">' +
+              '<span>洗气导管</span>' +
+              '<div class="seg" style="display:flex;">' +
+                '<button type="button" style="flex:1;" class="' + (isLong ? 'active' : '') + '" data-gdir="long-in">长进短出</button>' +
+                '<button type="button" style="flex:1;" class="' + (!isLong ? 'active' : '') + '" data-gdir="short-in">短进长出</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<button type="button" class="btn primary block" id="btn-gas-run">💨 通入混合气体检验我的拼装方案</button>' +
+
+          (stGas.checked
+            ? '<div class="callout ' + (verdict.ok ? 'teal' : '') + '" style="margin-top:11px;' + (!verdict.ok ? 'background:var(--red-soft);border-color:#fda4af;color:#9f1239;' : '') + '">' +
+                '<strong>' + verdict.title + '</strong><br><span>' + verdict.desc + '</span>' +
+              '</div>'
+            : '<div class="callout" style="margin-top:11px;">🤔 先思考：气体穿过任何水溶液洗气瓶时都会夹带出水蒸气，那<strong>验水</strong>和<strong>除水</strong>分别该放第几站？选好后点击上方“通入混合气体”验证！</div>') +
+        '</div>' +
+
+        '<div class="svg-stage-box">' +
+          '<svg viewBox="0 0 356 178" width="356" height="178" aria-label="双站气体检验与除杂洗气连接图">' +
+            '<text x="8" y="52" font-size="11" font-weight="800" fill="#0284c7">' + (isTest ? '待检气体→' : 'CO₂(HCl,H₂O)→') + '</text>' +
+            /* 进第1站连接管 */
+            '<line x1="78" y1="48" x2="' + (r1.kind === 'tube' ? '88' : '116') + '" y2="48" stroke="#334155" stroke-width="2.2"/>' +
+            renderWashStationSvg(88, '① ' + r1.short, r1.kind === 'tube', (stGas.checked && r1.id === 'lime') ? '#e2e8f0' : r1.color, isLong, stGas.checked && r1.id === 'cuso4', pushed) +
+            /* 第1站 -> 第2站桥接管 */
+            '<line x1="' + (r1.kind === 'tube' ? '172' : '148') + '" y1="48" x2="' + (r2.kind === 'tube' ? '216' : '244') + '" y2="48" stroke="#334155" stroke-width="2.2"/>' +
+            renderWashStationSvg(216, '② ' + r2.short, r2.kind === 'tube', (stGas.checked && r2.id === 'lime') ? '#e2e8f0' : r2.color, isLong, stGas.checked && r2.id === 'cuso4', pushed) +
+            /* 出口箭头 */
+            '<line x1="' + (r2.kind === 'tube' ? '300' : '276') + '" y1="48" x2="342" y2="48" stroke="#334155" stroke-width="2.2"/>' +
+            '<text x="322" y="38" font-size="10.5" font-weight="800" fill="' + (stGas.checked && verdict.ok ? '#0d9488' : '#64748b') + '">' + (stGas.checked && verdict.ok ? '纯净CO₂✓' : '尾端出口') + '</text>' +
+          '</svg>' +
+
+          '<div class="phenom-card ' + (stGas.checked && verdict.ok ? 'revealed' : '') + '">' +
+            '<strong>上海中考洗气三铁律速记</strong>' +
+            '<p>① <strong>检验水在最先</strong>（无水 CuSO₄ 白变蓝）；② <strong>除去水在最后</strong>（浓硫酸吸水收尾）；③ <strong>洗气干燥一律“长进短出”</strong>，排水集气才是“短进长出”！</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      lessonFooterHtml(LESSONS[8]);
+
+    box.querySelectorAll('[data-gtask]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        stGas.task = b.dataset.gtask;
+        stGas.checked = false;
+        renderLessonGasPurify();
+      });
+    });
+    box.querySelector('#gas-s1').addEventListener('change', function (e) {
+      if (isTest) stGas.t1 = e.target.value; else stGas.p1 = e.target.value;
+      stGas.checked = false;
+      renderLessonGasPurify();
+    });
+    box.querySelector('#gas-s2').addEventListener('change', function (e) {
+      if (isTest) stGas.t2 = e.target.value; else stGas.p2 = e.target.value;
+      stGas.checked = false;
+      renderLessonGasPurify();
+    });
+    box.querySelectorAll('[data-gdir]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        stGas.dir = b.dataset.gdir;
+        stGas.checked = false;
+        renderLessonGasPurify();
+      });
+    });
+    box.querySelector('#btn-gas-run').addEventListener('click', function () {
+      stGas.checked = true;
+      renderLessonGasPurify();
+    });
+    bindLessonFooter(box, LESSONS[8]);
+  }
+
+  /* ==================== 第 10 课：写反应四步法 & 互动酸碱盐溶解性速查表 ==================== */
   function renderLessonSummary() {
     var box = root.querySelector('#lesson-summary');
     var sd = CHEM.solubilityData;
@@ -1039,7 +1565,7 @@ CHEM.views.learn = function (root, targetLesson) {
 
     box.innerHTML =
       '<div class="learn-card-head">' +
-        '<span class="lesson-badge">07 · 把散点串成知识网</span>' +
+        '<span class="lesson-badge">10 · 把散点串成知识网</span>' +
         '<h2>陌生反应四步推理法 &amp; 互动酸碱盐溶解性速查表</h2>' +
         '<p class="muted">遇到上海中考框图推断、物质鉴别与除杂题时，按“四步思维法”走一遍，再点选下方溶解性表任意交叉格核对沉淀与特征颜色。</p>' +
       '</div>' +
@@ -1094,7 +1620,7 @@ CHEM.views.learn = function (root, targetLesson) {
         '</table>' +
       '</div>' +
       '<p class="muted" style="font-size:12px;margin:8px 0 0;">💡 口诀速记：<strong>钾钠铵盐硝酸盐，完全溶解不沉淀；盐酸盐除氯化银（AgCl↓），硫酸盐除硫酸钡（BaSO₄↓）；碳酸盐和氢氧根，溶者只有钾钠铵（碱另加钡溶、钙微溶）！</strong></p>' +
-      lessonFooterHtml(LESSONS[6]);
+      lessonFooterHtml(LESSONS[9]);
 
     box.querySelectorAll('[data-sr]').forEach(function (td) {
       td.addEventListener('click', function () {
@@ -1103,7 +1629,7 @@ CHEM.views.learn = function (root, targetLesson) {
         renderLessonSummary();
       });
     });
-    bindLessonFooter(box, LESSONS[6]);
+    bindLessonFooter(box, LESSONS[9]);
   }
 
   /* ==================== 初次渲染与事件绑定 ==================== */
@@ -1114,6 +1640,9 @@ CHEM.views.learn = function (root, targetLesson) {
   renderLessonAcidOxide();
   renderLessonDisplacement();
   renderLessonMetal();
+  renderLessonSolubility();
+  renderLessonCoReduce();
+  renderLessonGasPurify();
   renderLessonSummary();
 
   root.querySelector('#btn-hero-start').addEventListener('click', function () {

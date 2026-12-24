@@ -69,7 +69,7 @@ CHEM.store = (function () {
       return Object.keys(state.mastered).filter(function (k) { return state.mastered[k]; }).length;
     },
 
-    /* 2. 7 节概念建构微课完成度 */
+    /* 2. 10 节概念建构微课完成度 */
     isLessonDone: function (lid) { return !!state.lessonsDone[lid]; },
     toggleLessonDone: function (lid, linkedChapters) {
       var next = !state.lessonsDone[lid];
@@ -81,6 +81,9 @@ CHEM.store = (function () {
       return next;
     },
     lessonsDoneCount: function () {
+      if (Array.isArray(CHEM.lessonsMeta) && CHEM.lessonsMeta.length) {
+        return CHEM.lessonsMeta.filter(function (l) { return !!state.lessonsDone[l.id]; }).length;
+      }
       return Object.keys(state.lessonsDone).filter(function (k) { return state.lessonsDone[k]; }).length;
     },
 
@@ -168,6 +171,41 @@ CHEM.store = (function () {
     removeNote: function (id) {
       state.notes = state.notes.filter(function (n) { return n.id !== id; });
       save();
+    },
+
+    /* 7. 跨设备学习进度与错题本 JSON 备份导出与导入恢复 */
+    exportJSON: function () {
+      return JSON.stringify({
+        app: 'shanghai-chemistry-2026',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        data: state
+      }, null, 2);
+    },
+    importJSON: function (rawText) {
+      try {
+        var parsed = JSON.parse(rawText);
+        var src = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+        if (!src || typeof src !== 'object' || (!src.mastered && !src.notes && !src.wrongQuestions && !src.lessonsDone)) {
+          return { ok: false, error: '未识别到有效的化学学习备份数据结构' };
+        }
+        if (src.mastered && typeof src.mastered === 'object') state.mastered = Object.assign({ c01: true }, src.mastered);
+        if (src.lessonsDone && typeof src.lessonsDone === 'object') state.lessonsDone = Object.assign({}, src.lessonsDone);
+        if (src.wrongQuestions && typeof src.wrongQuestions === 'object') state.wrongQuestions = Object.assign({}, src.wrongQuestions);
+        if (src.starredPitfalls && typeof src.starredPitfalls === 'object') state.starredPitfalls = Object.assign({}, src.starredPitfalls);
+        if (src.bestScores && typeof src.bestScores === 'object') state.bestScores = Object.assign({}, src.bestScores);
+        if (src.expChecks && typeof src.expChecks === 'object') state.expChecks = Object.assign({}, src.expChecks);
+        if (src.expQuests && typeof src.expQuests === 'object') state.expQuests = Object.assign({}, src.expQuests);
+        if (Array.isArray(src.notes)) state.notes = src.notes.slice();
+        save();
+        return {
+          ok: true,
+          summary: '已恢复 ' + Object.keys(state.mastered).filter(function (k) { return state.mastered[k]; }).length + ' 个掌握节点、' +
+                   Object.keys(state.wrongQuestions).length + ' 道错题与 ' + state.notes.length + ' 条笔记'
+        };
+      } catch (e) {
+        return { ok: false, error: 'JSON 格式解析失败，请检查粘贴或选择的文件是否完整' };
+      }
     }
   };
 })();

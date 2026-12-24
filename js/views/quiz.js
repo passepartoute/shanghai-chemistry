@@ -57,6 +57,11 @@ CHEM.views.quiz = function (root, param) {
     } else if (activeMode.indexOf('exp-') === 0) {
       var eid = activeMode.slice(4);
       var expObj = CHEM.expById(eid);
+      var directExp = CHEM.quizzes.filter(function (q) { return q.exp === eid; });
+      if (directExp.length >= 2) {
+        deck = directExp.slice();
+        return;
+      }
       var exactExp = CHEM.quizzes.filter(function (q) {
         return q.exp === eid || (expObj && q.chapter === expObj.chapter);
       });
@@ -197,9 +202,10 @@ CHEM.views.quiz = function (root, param) {
 
           '<h2 class="quiz-stem">' + (idx + 1) + '. ' + chem(q.stem) + '</h2>' +
 
-          '<div style="margin:10px 0 14px;">' +
-            '<button type="button" class="btn small" id="btn-q-hint">' + (showHint ? '🙈 收起提示' : '💡 没头绪？给我一点思考提示') + '</button>' +
-            (showHint ? '<div class="callout" style="margin-top:8px;"><strong>💡 思考脚手架：</strong>' + chem(q.hint) + '</div>' : '') +
+          '<div style="margin:10px 0 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+            '<button type="button" class="btn small" id="btn-q-hint">' + (showHint ? '🙈 收起提示 (H)' : '💡 没头绪？给我一点思考提示 (H)') + '</button>' +
+            '<span class="muted kbd-hint" style="font-size:11.8px;">⌨️ 快捷键：<code>1~4</code> 或 <code>A~D</code> 选答案 · <code>H</code> 提示 · <code>Enter</code> 下一题</span>' +
+            (showHint ? '<div class="callout" style="margin-top:4px;width:100%;"><strong>💡 思考脚手架：</strong>' + chem(q.hint) + '</div>' : '') +
           '</div>' +
 
           '<div class="quiz-options">' +
@@ -232,7 +238,7 @@ CHEM.views.quiz = function (root, param) {
                     (q.exp ? '<a class="btn small" href="#/exp/' + q.exp + '">🧪 看对应实验台</a>' : '') +
                   '</div>' +
                   '<button type="button" class="btn primary" id="btn-q-next">' +
-                    (idx < deck.length - 1 ? '下一题 →' : '查看本轮诊断报告 →') +
+                    (idx < deck.length - 1 ? '下一题 (Enter) →' : '查看本轮诊断报告 (Enter) →') +
                   '</button>' +
                 '</div>' +
               '</div>'
@@ -244,7 +250,7 @@ CHEM.views.quiz = function (root, param) {
       '<div class="page-head">' +
         '<div class="eyebrow">主动检索记忆 · 带思考提示脚手架 · 错题自动归集再练</div>' +
         '<h1 class="page-title">2026 上海初中化学自学闯关训练场</h1>' +
-        '<p class="page-sub">精选 <strong>' + CHEM.quizzes.length + ' 道</strong>对标沪科技版新教材与上海中考高频陷阱的核心母题。拿不准时先点「💡 给我一点思考提示」，答错自动收入错题本，在「错题再练」中答对即可消项。</p>' +
+        '<p class="page-sub">精选 <strong>' + CHEM.quizzes.length + ' 道</strong>对标沪科技版新教材与上海中考高频陷阱的核心母题（20 个章节与 12 大实验 100% 全覆盖）。拿不准时先点「💡 给我一点思考提示」，答错自动收入错题本，在「错题再练」中答对即可消项。</p>' +
       '</div>' +
       modeChipsHtml +
       bodyHtml;
@@ -268,40 +274,13 @@ CHEM.views.quiz = function (root, param) {
 
     root.querySelectorAll('[data-opt]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (picked !== null) return;
-        picked = +btn.getAttribute('data-opt');
-        var curQ = deck[idx];
-        curQ._resolvedFromWrong = false;
-        if (picked === curQ.ans) {
-          score++;
-          if (CHEM.store.wrongQuestionMeta(curQ.id)) {
-            CHEM.store.resolveWrongQuestion(curQ.id);
-            curQ._resolvedFromWrong = true;
-          }
-        } else {
-          CHEM.store.recordWrongQuestion(curQ.id);
-          missedInRound.push({ q: curQ, picked: picked });
-        }
-        ui.updateProgress();
-        render();
+        chooseOption(+btn.getAttribute('data-opt'));
       });
     });
 
     var nextBtn = root.querySelector('#btn-q-next');
     if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        if (idx < deck.length - 1) {
-          idx++;
-          picked = null;
-          showHint = false;
-        } else {
-          finished = true;
-          if (activeMode !== 'wrong') {
-            CHEM.store.recordQuizScore(activeMode, score, deck.length);
-          }
-        }
-        render();
-      });
+      nextBtn.addEventListener('click', advanceNext);
     }
 
     var retryBtn = root.querySelector('#btn-q-retry');
@@ -313,6 +292,67 @@ CHEM.views.quiz = function (root, param) {
     }
   }
 
+  function chooseOption(optIdx) {
+    if (finished || !deck.length || picked !== null || optIdx < 0 || optIdx > 3) return;
+    picked = optIdx;
+    var curQ = deck[idx];
+    curQ._resolvedFromWrong = false;
+    if (picked === curQ.ans) {
+      score++;
+      if (CHEM.store.wrongQuestionMeta(curQ.id)) {
+        CHEM.store.resolveWrongQuestion(curQ.id);
+        curQ._resolvedFromWrong = true;
+      }
+    } else {
+      CHEM.store.recordWrongQuestion(curQ.id);
+      missedInRound.push({ q: curQ, picked: picked });
+    }
+    ui.updateProgress();
+    render();
+  }
+
+  function advanceNext() {
+    if (finished || !deck.length || picked === null) return;
+    if (idx < deck.length - 1) {
+      idx++;
+      picked = null;
+      showHint = false;
+    } else {
+      finished = true;
+      if (activeMode !== 'wrong') {
+        CHEM.store.recordQuizScore(activeMode, score, deck.length);
+      }
+    }
+    render();
+  }
+
+  function onKeyDown(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('.modal-mask')) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!deck.length || finished) return;
+
+    var k = e.key;
+    if (picked === null) {
+      if (k === '1' || k === 'a' || k === 'A') { e.preventDefault(); chooseOption(0); }
+      else if (k === '2' || k === 'b' || k === 'B') { e.preventDefault(); chooseOption(1); }
+      else if (k === '3' || k === 'c' || k === 'C') { e.preventDefault(); chooseOption(2); }
+      else if (k === '4' || k === 'd' || k === 'D') { e.preventDefault(); chooseOption(3); }
+      else if (k === 'h' || k === 'H') { e.preventDefault(); showHint = !showHint; render(); }
+    } else {
+      if (k === 'Enter' || k === 'ArrowRight') {
+        e.preventDefault();
+        advanceNext();
+      }
+    }
+  }
+
+  window.addEventListener('keydown', onKeyDown);
   buildDeck(activeMode);
   render();
+
+  return function cleanup() {
+    window.removeEventListener('keydown', onKeyDown);
+  };
 };

@@ -212,6 +212,262 @@ CHEM.ui = (function () {
     root.appendChild(mask);
   }
 
+  /* 全站即时搜索弹窗：覆盖 20 知识节点 + 10 节概念课 + 12 大 3D 实验 + 92 条易错卡 + 80 道真题 */
+  function openSearch(initialQuery) {
+    var root = document.getElementById('modal-root');
+    if (!root) return;
+    // 若已打开搜索弹窗则直接聚焦更新
+    var existing = root.querySelector('.omni-search-mask');
+    if (existing) existing.remove();
+
+    var HOT_TAGS = ['金刚石', '除杂', '溶解度', '中和', '化合价', '一氧化碳', '粗盐', '玻璃钢', '复分解', '红磷'];
+    var mask = h(
+      '<div class="modal-mask omni-search-mask">' +
+        '<div class="modal toolbox-modal omni-modal">' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
+            '<input id="omni-input" type="search" placeholder="输入任意考点、化学式、实验、易错词（如：金刚石 / 除杂 / BaSO4 / 仰视）…" style="margin:0;flex:1;font-size:14.5px;font-weight:600;" />' +
+            '<button type="button" class="btn small" id="omni-close">关闭 Esc</button>' +
+          '</div>' +
+          '<div id="omni-hot" class="pill-row" style="margin-bottom:10px;">' +
+            '<span class="muted" style="font-size:12px;font-weight:700;">🔥 高频热搜：</span>' +
+            HOT_TAGS.map(function (t) {
+              return '<button type="button" class="chip" style="padding:4px 10px;font-size:12px;" data-hot="' + esc(t) + '">' + esc(t) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div id="omni-results" class="omni-results"></div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    var inputEl = mask.querySelector('#omni-input');
+    var resultsEl = mask.querySelector('#omni-results');
+    inputEl.value = initialQuery || '';
+
+    function norm(s) {
+      return String(s || '')
+        .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (m) { return SUB_MAP[m] || m; })
+        .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, function (m) { return SUP_MAP[m] || m; })
+        .toLowerCase();
+    }
+
+    function runQuery() {
+      var rawQ = inputEl.value.trim();
+      var q = norm(rawQ);
+      if (!q) {
+        resultsEl.innerHTML =
+          '<div class="muted" style="text-align:center;padding:24px 12px;font-size:13.2px;">' +
+            '💡 支持跨全站同步检索：<strong>20 个教材知识节点</strong> · <strong>10 节 2D 概念建构课</strong> · <strong>12 大 3D 实验台</strong> · <strong>92 条易错排雷卡</strong> · <strong>80 道闯关母题</strong>。<br>点击上方热搜词或输入化学式（如 <code>CuSO4</code>、<code>Na2CO3</code>）即可秒级直达！' +
+          '</div>';
+        return;
+      }
+
+      var groups = [];
+
+      // 1) 10 节概念建构课
+      var lessons = (CHEM.lessonsMeta || []).filter(function (l) {
+        return norm(l.no + ' ' + l.short + ' ' + l.sub + ' ' + (l.kw || '')).indexOf(q) >= 0;
+      });
+      if (lessons.length) {
+        groups.push({
+          title: '🧠 概念建构互动微课 (' + lessons.length + ')',
+          items: lessons.map(function (l) {
+            return {
+              badge: '第 ' + l.no + ' 课',
+              badgeCls: 'orange',
+              title: l.short + ' · ' + l.sub,
+              sub: '2D 互动推导微实验 · 关键词：' + (l.kw || ''),
+              href: '#/learn/' + l.id
+            };
+          })
+        });
+      }
+
+      // 2) 12 大 3D 实验台
+      var exps = (CHEM.experiments || []).filter(function (e) {
+        var blob = [e.title, e.full, e.desc, e.section, (e.examPoints || []).join(' '), (e.formulas || []).join(' ')].join(' ');
+        return norm(blob).indexOf(q) >= 0;
+      });
+      if (exps.length) {
+        groups.push({
+          title: '🧪 Three.js 3D 沉浸实验台 (' + exps.length + ')',
+          items: exps.map(function (e) {
+            return {
+              badge: '实验 #' + String(e.no).padStart(2, '0'),
+              badgeCls: 'teal',
+              title: e.icon + ' ' + e.full,
+              sub: e.desc,
+              href: '#/exp/' + e.id
+            };
+          })
+        });
+      }
+
+      // 3) 20 个知识地图模块
+      var chaps = (CHEM.chapters || []).filter(function (c) {
+        var blob = [c.id, c.bookTag, c.title, c.short, c.summary, (c.keyPoints || []).join(' '), (c.formulas || []).join(' '), (c.pitfalls || []).join(' ')].join(' ');
+        return norm(blob).indexOf(q) >= 0;
+      });
+      if (chaps.length) {
+        groups.push({
+          title: '🗺️ 知识全景图节点 (' + chaps.length + ')',
+          items: chaps.map(function (c) {
+            return {
+              badge: c.bookTag,
+              badgeCls: 'blue',
+              title: c.title,
+              sub: c.summary,
+              href: '#/map/' + c.id
+            };
+          })
+        });
+      }
+
+      // 4) 80 道精选闯关题
+      var qs = (CHEM.quizzes || []).filter(function (item) {
+        var blob = item.stem + ' ' + item.options.join(' ') + ' ' + item.explain;
+        return norm(blob).indexOf(q) >= 0;
+      }).slice(0, 8);
+      if (qs.length) {
+        groups.push({
+          title: '🎯 关联闯关真题 (前 ' + qs.length + ' 题)',
+          items: qs.map(function (item) {
+            var ch = CHEM.chapterById(item.chapter);
+            return {
+              badge: ch ? ch.short : item.id.toUpperCase(),
+              badgeCls: 'purple',
+              title: item.stem,
+              sub: '解析要点：' + item.explain,
+              href: '#/quiz/chap-' + item.chapter
+            };
+          })
+        });
+      }
+
+      if (!groups.length) {
+        resultsEl.innerHTML =
+          '<div class="muted" style="text-align:center;padding:26px 12px;">未找到包含「<strong>' + esc(rawQ) + '</strong>」的内容，试试搜元素名称、化学式（如 <code>Na2CO3</code>）或高频词（如 <code>除杂</code>、<code>溶解度</code>）。</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = groups.map(function (g) {
+        return '<div class="omni-group">' +
+          '<div class="omni-group-title">' + esc(g.title) + '</div>' +
+          '<div class="omni-list">' +
+            g.items.map(function (it) {
+              return '<a class="omni-item" href="' + esc(it.href) + '">' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                  '<span class="pill ' + it.badgeCls + '" style="padding:2px 8px;font-size:11px;">' + esc(it.badge) + '</span>' +
+                  '<strong style="font-size:13.8px;color:var(--text);">' + chemHtml(it.title) + '</strong>' +
+                '</div>' +
+                '<div class="omni-sub">' + chemHtml(it.sub) + '</div>' +
+              '</a>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      resultsEl.querySelectorAll('.omni-item').forEach(function (a) {
+        a.addEventListener('click', function () { closeSearch(); });
+      });
+    }
+
+    function onEsc(e) {
+      if (e.key === 'Escape') closeSearch();
+    }
+    function closeSearch() {
+      window.removeEventListener('keydown', onEsc);
+      mask.remove();
+    }
+
+    inputEl.addEventListener('input', runQuery);
+    mask.querySelector('#omni-close').addEventListener('click', closeSearch);
+    mask.addEventListener('click', function (e) { if (e.target === mask) closeSearch(); });
+    mask.querySelectorAll('[data-hot]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        inputEl.value = btn.getAttribute('data-hot');
+        runQuery();
+      });
+    });
+    window.addEventListener('keydown', onEsc);
+
+    root.appendChild(mask);
+    runQuery();
+    inputEl.focus();
+  }
+
+  /* 跨设备学习进度与错题本 JSON 导出 / 导入恢复弹窗 */
+  function openBackupModal(onImported) {
+    var jsonStr = CHEM.store.exportJSON();
+    var m = modal({
+      title: '💾 学习进度与错题本备份 / 跨设备恢复',
+      body:
+        '<p class="muted" style="font-size:12.8px;margin:0 0 10px;line-height:1.65;">本平台完全零后端保护隐私，数据保存在当前浏览器。换电脑/平板或清理浏览器缓存前，可<strong>下载备份文件</strong>或<strong>复制备份码</strong>；在新设备粘贴或上传即可无损恢复全部掌握节点、错题本与笔记！</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '<button type="button" class="btn small teal" id="btn-dl-backup">⬇️ 下载 .json 备份文件</button>' +
+          '<button type="button" class="btn small" id="btn-copy-backup">📋 复制备份数据</button>' +
+          '<label class="btn small primary" style="cursor:pointer;margin-left:auto;">📂 选择备份文件恢复<input type="file" id="inp-file-backup" accept=".json,application/json" style="display:none;" /></label>' +
+        '</div>' +
+        '<label style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">当前学习数据 JSON（也可直接粘贴其他设备的备份 JSON 后点下方“恢复此数据”）：</label>' +
+        '<textarea id="backup-textarea" style="min-height:135px;font-family:ui-monospace,monospace;font-size:11.8px;">' + esc(jsonStr) + '</textarea>',
+      okText: '📥 恢复上方文本框中的数据',
+      cancelText: '关闭',
+      onOk: function (maskEl) {
+        var raw = maskEl.querySelector('#backup-textarea').value.trim();
+        var res = CHEM.store.importJSON(raw);
+        if (!res.ok) {
+          toast('⚠️ ' + res.error);
+          return false;
+        }
+        updateProgress();
+        toast('✅ ' + res.summary);
+        if (typeof onImported === 'function') onImported();
+      }
+    });
+
+    m.querySelector('#btn-dl-backup').addEventListener('click', function () {
+      var blob = new Blob([CHEM.store.exportJSON()], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'shanghai-chemistry-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+      toast('已下载学习进度备份文件');
+    });
+
+    m.querySelector('#btn-copy-backup').addEventListener('click', function () {
+      var ta = m.querySelector('#backup-textarea');
+      ta.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () { toast('已复制备份 JSON 到剪贴板'); });
+      } else {
+        document.execCommand('copy');
+        toast('已复制备份 JSON');
+      }
+    });
+
+    m.querySelector('#inp-file-backup').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var text = String(reader.result || '');
+        var res = CHEM.store.importJSON(text);
+        if (!res.ok) {
+          toast('⚠️ ' + res.error);
+          return;
+        }
+        updateProgress();
+        toast('✅ ' + res.summary);
+        m.remove();
+        if (typeof onImported === 'function') onImported();
+      };
+      reader.readAsText(file);
+    });
+  }
+
   return {
     h: h,
     esc: esc,
@@ -219,6 +475,8 @@ CHEM.ui = (function () {
     toast: toast,
     modal: modal,
     openToolbox: openToolbox,
+    openSearch: openSearch,
+    openBackupModal: openBackupModal,
     chapterTag: chapterTag,
     updateProgress: updateProgress
   };

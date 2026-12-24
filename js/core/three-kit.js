@@ -221,10 +221,33 @@ CHEM.three = (function () {
       return null;
     }
 
+    var activePointers = {};
+    var pinch = null;
+
+    function pointerIds() { return Object.keys(activePointers); }
+
+    function pinchDistance() {
+      var ids = pointerIds();
+      if (ids.length < 2) return 0;
+      var a = activePointers[ids[0]], b = activePointers[ids[1]];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
     el.addEventListener('pointerdown', function (e) {
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+
+      if (pointerIds().length >= 2) {
+        // 进入双指捏合缩放模式，取消单指拖拽/旋转以防跳角
+        drag = null;
+        orbit = null;
+        var d0 = pinchDistance();
+        pinch = d0 > 4 ? { startDist: d0, baseViewDist: view.dist } : null;
+        return;
+      }
+
       setPointer(e);
       var hit = hitDraggable();
-      el.setPointerCapture(e.pointerId);
       if (hit) {
         var dir = new T.Vector3(); camera.getWorldDirection(dir);
         var n = hit.d.opts.planeNormal ? hit.d.opts.planeNormal.clone() : (Math.abs(dir.y) > 0.75 ? new T.Vector3(0, 1, 0) : new T.Vector3(0, 0, 1));
@@ -237,6 +260,25 @@ CHEM.three = (function () {
     });
 
     el.addEventListener('pointermove', function (e) {
+      if (activePointers[e.pointerId]) {
+        activePointers[e.pointerId].x = e.clientX;
+        activePointers[e.pointerId].y = e.clientY;
+      }
+
+      if (pointerIds().length >= 2) {
+        var curD = pinchDistance();
+        if (!pinch && curD > 4) {
+          pinch = { startDist: curD, baseViewDist: view.dist };
+        }
+        if (pinch && curD > 4) {
+          var scale = pinch.startDist / curD;
+          view.dist = Math.max(view.minDist, Math.min(view.maxDist, pinch.baseViewDist * scale));
+          anim = null;
+          applyView();
+        }
+        return;
+      }
+
       setPointer(e);
       if (drag) {
         var p = new T.Vector3();
@@ -265,8 +307,16 @@ CHEM.three = (function () {
     });
 
     function endPointer(e) {
-      if (drag) { drag.d.opts.onEnd && drag.d.opts.onEnd(); el.style.cursor = 'grab'; }
-      drag = null; orbit = null;
+      delete activePointers[e.pointerId];
+      if (pointerIds().length < 2) pinch = null;
+      if (pointerIds().length === 1) {
+        // 一指抬起剩一指时，重置单指旋转锚点防视角跳变
+        var rem = activePointers[pointerIds()[0]];
+        orbit = { x: rem.x, y: rem.y, theta: view.theta, phi: view.phi, pan: false };
+      } else if (pointerIds().length === 0) {
+        if (drag) { drag.d.opts.onEnd && drag.d.opts.onEnd(); el.style.cursor = 'grab'; }
+        drag = null; orbit = null;
+      }
       try { el.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     }
     el.addEventListener('pointerup', endPointer);

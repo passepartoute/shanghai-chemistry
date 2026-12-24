@@ -2,18 +2,19 @@
    应用入口与 Hash 路由控制器（学生自学建构版）
    支持路由：
      #/map 或 #/map/:chapterId      — 20 节点知识依赖全景图
-     #/learn 或 #/learn/:lessonId   — 7 节概念建构 2D 互动微课
-     #/lab 或 #/lab/:searchKeyword  — 12 大核心实验库
-     #/exp/:expId                   — 3D 实验台 / 探究导学自检台
-     #/quiz 或 #/quiz/:mode         — 48 题带提示闯关与错题再练
+     #/learn 或 #/learn/:lessonId   — 10 节概念建构 2D 互动微课
+     #/lab 或 #/lab/:searchKeyword  — 12 大核心 Three.js 3D 实验库
+     #/exp/:expId                   — 3D 沉浸实验台（含宏微符与探索打卡）
+     #/quiz 或 #/quiz/:mode         — 80 题带提示闯关与错题再练
      #/mistakes                     — 我的错题本 & 92 条高频易错翻卡
-     #/help                         — 四步自学建构指南
+     #/help                         — 四步自学建构指南 & 进度备份
    （兼容旧链接 #/design，自动平滑跳转至 #/learn）
    ========================================================================= */
 (function () {
   var viewEl = document.getElementById('view');
   var navLinks = document.querySelectorAll('#nav-tabs a');
   var searchEl = document.getElementById('global-search');
+  var mobileSearchBtn = document.getElementById('btn-mobile-search');
   var activeCleanup = null;
 
   function route() {
@@ -48,13 +49,33 @@
   }
 
   if (searchEl) {
+    searchEl.addEventListener('click', function () {
+      CHEM.ui.openSearch(searchEl.value.trim());
+      searchEl.blur();
+    });
     searchEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        var q = searchEl.value.trim();
-        location.hash = q ? '#/lab/' + encodeURIComponent(q) : '#/lab';
+      if (e.key === 'Enter' || (e.key.length === 1 && !e.ctrlKey && !e.metaKey)) {
+        e.preventDefault();
+        var initVal = e.key === 'Enter' ? searchEl.value.trim() : (searchEl.value + e.key);
+        searchEl.value = '';
+        searchEl.blur();
+        CHEM.ui.openSearch(initVal);
       }
     });
   }
+
+  if (mobileSearchBtn) {
+    mobileSearchBtn.addEventListener('click', function () {
+      CHEM.ui.openSearch('');
+    });
+  }
+
+  window.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      CHEM.ui.openSearch('');
+    }
+  });
 
   var headerEl = document.querySelector('.topnav');
   function syncTopnavHeight() {

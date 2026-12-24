@@ -7,10 +7,16 @@ CHEM.views = CHEM.views || {};
 
 CHEM.views.help = function (root) {
   root.innerHTML =
-    '<div class="page-head">' +
-      '<div class="eyebrow">2024—2026 沪科技版（五四学制）上海初中化学 · 学生自主建构学习法</div>' +
-      '<h1 class="page-title">怎么用好这个平台？四步把“死记硬背”变成“一眼看穿”</h1>' +
-      '<p class="page-sub">初中化学最怕一上来就硬背几十个方程式和沉淀表。按下面 <strong>「看地图 → 推原理 → 做实验 → 刷闯关清错题」</strong> 四步走，所有学习进度与错题都会自动保存在你当前浏览器里。</p>' +
+    '<div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">' +
+      '<div>' +
+        '<div class="eyebrow">2024—2026 沪科技版（五四学制）上海初中化学 · 学生自主建构学习法</div>' +
+        '<h1 class="page-title">怎么用好这个平台？四步把“死记硬背”变成“一眼看穿”</h1>' +
+        '<p class="page-sub">初中化学最怕一上来就硬背几十个方程式和沉淀表。按下面 <strong>「看地图 → 推原理 → 做实验 → 刷闯关清错题」</strong> 四步走，所有学习进度与错题都会自动保存在你当前浏览器里（也支持一键导出备份或离线访问）。</p>' +
+      '</div>' +
+      '<div class="pill-row">' +
+        '<button type="button" class="btn teal" id="btn-help-search">🔍 全站搜考点 (Ctrl+K)</button>' +
+        '<button type="button" class="btn" id="btn-help-backup">💾 导出备份 / 跨设备恢复</button>' +
+      '</div>' +
     '</div>' +
 
     '<div class="help-grid">' +
@@ -23,26 +29,26 @@ CHEM.views.help = function (root) {
       '</div>' +
 
       '<div class="card card-pad">' +
-        '<h4>🧠 第二步：进概念建构课亲手推一遍</h4>' +
+        '<h4>🧠 第二步：进 10 节概念建构课亲手推一遍</h4>' +
         '<ul>' +
-          '<li>在 <a href="#/learn">概念建构课</a> 里，别急着看结论——先自己选阴阳离子交叉拼化学式、拖动滑块看中和反应里 <code>H⁺</code> 和 <code>OH⁻</code> 怎么消长、测试 <code>NaCl + KNO₃</code> 为什么不反应。</li>' +
-          '<li>第 07 课内置了<strong>可点击的酸碱盐溶解性互动表</strong>，写复分解方程式拿不准沉淀颜色时随时点开核对。</li>' +
+          '<li>在 <a href="#/learn">概念建构课</a> 里，先自己选阴阳离子交叉拼化学式、拖动滑块看中和微观 <code>H⁺/OH⁻</code> 消长与三条溶解度曲线降温析晶、亲手演练 <code>CO</code> 还原防爆先后顺序与洗气除杂连接。</li>' +
+          '<li>第 10 课与顶栏「🧰 速查箱」内置了<strong>可点击的酸碱盐溶解性互动表</strong>，写复分解方程式拿不准沉淀颜色时随时点开核对。</li>' +
         '</ul>' +
       '</div>' +
 
       '<div class="card card-pad">' +
-        '<h4>🧪 第三步：用 3D 实验台攻克操作考</h4>' +
+        '<h4>🧪 第三步：用 12 大 3D 实验台攻克操作考</h4>' +
         '<ul>' +
-          '<li>上海中考包含 <strong>15 分钟化学实验操作考试</strong>。在 <a href="#/lab">互动实验台</a> 重点练熟：多孔隔板随开随停制 CO₂、过滤“一贴二低三靠”、量筒<strong>俯视/仰视误差</strong>及中和滴定终点突变。</li>' +
-          '<li>做完实验顺手过一遍底栏的「边做边想」或勾选步骤自检清单，把评分细则刻进肌肉记忆。</li>' +
+          '<li>上海中考包含 <strong>15 分钟化学实验操作考试</strong>。全部 12 个必做实验均已点亮为 360° Three.js 3D 台（触屏支持<strong>单指旋转、双指捏合缩放</strong>）。</li>' +
+          '<li>亲手集齐右侧「🎯 探索证据打卡（3/3）」可自动点亮对应章节掌握度，配合「宏·微·符」三视角卡片与底栏「边做边想」吃透评分细则。</li>' +
         '</ul>' +
       '</div>' +
 
       '<div class="card card-pad">' +
-        '<h4>🎯 第四步：带提示闯关 + 错题本清零</h4>' +
+        '<h4>🎯 第四步：80 题带提示闯关 + 错题本清零</h4>' +
         '<ul>' +
-          '<li>去 <a href="#/quiz">闯关练习</a> 随机抽 10 题或按专题刷题。遇到卡壳先点「💡 给我一点思考提示」，顺着脚手架自己想出来比直接看答案管用十倍！</li>' +
-          '<li>答错的题会自动收进 <a href="#/mistakes">我的错题本</a>，考前点「📕 错题再练」，独立答对一题就自动消掉一题！</li>' +
+          '<li>去 <a href="#/quiz">闯关练习</a>（支持键盘 <code>1~4</code> / <code>A~D</code> 秒选、<code>H</code> 看提示、<code>Enter</code> 下一题），20 章节与 12 实验 100% 全覆盖。</li>' +
+          '<li>答错的题自动收进 <a href="#/mistakes">我的错题本</a>，考前点「📕 错题再练」，独立答对一题就自动消掉一题！换设备前可点右上角「💾 导出备份」。</li>' +
         '</ul>' +
       '</div>' +
     '</div>' +
@@ -52,30 +58,40 @@ CHEM.views.help = function (root) {
       '<div class="roadmap-grid">' +
         '<div class="roadmap-col">' +
           '<h4>🌱 八年级同步打底路线</h4>' +
-          '<p>先搞定元素符号与化合价交叉法（概念课 01）→ 氧气与二氧化碳 3D 制取检验台（实验 #01）→ 质量守恒定律密闭天平推演。</p>' +
+          '<p>元素符号与化合价交叉法（概念课 01）→ O₂/CO₂ 制取与启普发生器 3D 台（实验 #01/#02）→ CO 还原防爆沙盒（概念课 08）→ 质量守恒密闭天平。</p>' +
           '<div class="pill-row" style="margin-top:10px;">' +
             '<a class="btn small teal" href="#/learn/formula">01 写对化学式 →</a>' +
+            '<a class="btn small" href="#/learn/co-reduce">08 CO还原防爆 →</a>' +
             '<a class="btn small" href="#/exp/gas-prep">3D 制取气体 →</a>' +
           '</div>' +
         '</div>' +
 
         '<div class="roadmap-col">' +
           '<h4>🚀 九年级溶液与酸碱盐突破</h4>' +
-          '<p>粗盐提纯与溶液配制仰俯视 3D 台（实验 #06/#07）→ 指示剂湿试纸排坑 &amp; 中和微观粒子 &amp; 酸性氧化物四步配平 &amp; 复分解沙盒（概念课 02~05）。</p>' +
+          '<p>三条溶解度曲线降温结晶（概念课 07）+ 粗盐提纯与溶液配制仰俯视 3D 台（实验 #06/#07）→ 指示剂湿试纸 &amp; 中和微观粒子 &amp; 复分解沙盒（概念课 02~05）。</p>' +
           '<div class="pill-row" style="margin-top:10px;">' +
-            '<a class="btn small teal" href="#/learn/indicator">酸碱盐建构课 →</a>' +
+            '<a class="btn small teal" href="#/learn/solubility">07 溶解度曲线 →</a>' +
+            '<a class="btn small teal" href="#/learn/displacement">05 复分解沙盒 →</a>' +
             '<a class="btn small" href="#/exp/neutralization">3D 中和滴定 →</a>' +
           '</div>' +
         '</div>' +
 
         '<div class="roadmap-col">' +
           '<h4>🏆 考前冲刺排雷路线</h4>' +
-          '<p>金属活动性置换规律与溶解性速查表（概念课 06~07）→ 全学段随机 10 题闯关刷出盲区 → 打开「我的错题本」重练清零并打印专属复习单。</p>' +
+          '<p>金属活动性与洗气除杂拼装（概念课 06/09/10）→ 80 题库随机抽题闯关刷出盲区 → 打开「我的错题本」重练清零并打印专属复习单。</p>' +
           '<div class="pill-row" style="margin-top:10px;">' +
+            '<a class="btn small teal" href="#/learn/gas-purify">09 洗气除杂拼装 →</a>' +
             '<a class="btn small primary" href="#/quiz">🔥 综合闯关 →</a>' +
             '<a class="btn small" href="#/mistakes">📒 我的错题本 →</a>' +
           '</div>' +
         '</div>' +
       '</div>' +
     '</section>';
+
+  root.querySelector('#btn-help-search').addEventListener('click', function () {
+    CHEM.ui.openSearch('');
+  });
+  root.querySelector('#btn-help-backup').addEventListener('click', function () {
+    CHEM.ui.openBackupModal();
+  });
 };

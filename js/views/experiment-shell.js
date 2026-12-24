@@ -1,8 +1,8 @@
 /* =========================================================================
-   视图：化学互动实验工作台 & 自主探究导学台（#/exp/:id）
+   视图：Three.js 3D 化学沉浸实验工作台（#/exp/:id）
    面向学生自学建构：
-   - 情况 A（探究导学自检台）：把核心必做实验拆成「① 先想一想认知冲突 → ② 证据链推演与上海操作考逐项打卡 → ③ 易错判断翻卡排雷」，无缝衔接概念建构课与专项闯关！
-   - 情况 B（Three.js 3D 沉浸实验台）：360° 仪器操作 + 右上角实时读数/传感器曲线窗 + 「学习工具」菜单 + 底栏「边做边想 · 探究自检」！
+   360° 仪器操作（支持触屏单指旋转、双指捏合缩放） + 实时读数/传感器曲线窗
+   + 宏观·微观·符号三重表征联动 & 探索证据打卡 + 底栏「边做边想 · 探究自检」
    ========================================================================= */
 window.CHEM = window.CHEM || {};
 CHEM.views = CHEM.views || {};
@@ -16,154 +16,11 @@ CHEM.views.exp = function (root, id) {
   var mod = exp.module && CHEM.modules[exp.module];
   var mappedLesson = (CHEM.chapterLessonMap && CHEM.chapterLessonMap[chap.id]) || 'formula';
 
-  /* ---------- 情况 A：学生探究导学 & 操作考步骤自检工作台 ---------- */
   if (!mod) {
-    var readyExps = CHEM.experiments.filter(CHEM.isReady);
-    var pitfalls = exp.pitfalls || [];
-    var inq = exp.design || {};
-    var revealedPits = {};
-
-    function renderGuidedBench() {
-      var pts = exp.examPoints || [];
-      var checkedCount = pts.filter(function (_, i) { return CHEM.store.isExpChecked(exp.id, i); }).length;
-
-      root.innerHTML =
-        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">' +
-          '<a class="btn small" href="#/lab">← 返回实验库</a>' +
-          '<a class="btn small" href="#/map/' + chap.id + '">🗺️ 在知识地图中溯源</a>' +
-          '<a class="btn small teal" href="#/learn/' + mappedLesson + '">🧠 去关联概念建构课</a>' +
-          '<a class="btn small primary" style="margin-left:auto;" href="#/quiz/exp-' + exp.id + '">🎯 测一测本实验真题 →</a>' +
-        '</div>' +
-
-        '<div class="card card-pad" style="max-width:960px;margin:0 auto;">' +
-          '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">' +
-            '<div style="font-size:48px;width:78px;height:78px;border-radius:16px;background:var(--teal-soft);display:grid;place-items:center;">' + exp.icon + '</div>' +
-            '<div style="flex:1;min-width:240px;">' +
-              '<div class="pill-row">' +
-                '<span class="pill blue">实验 #' + String(exp.no).padStart(2, '0') + ' · ' + esc(exp.type) + '</span>' +
-                '<span class="pill teal">操作规范已自检 ' + checkedCount + ' / ' + pts.length + ' 项</span>' +
-              '</div>' +
-              '<h2 style="margin:6px 0 4px;font-size:22px;">' + esc(exp.full) + '</h2>' +
-              '<div class="muted" style="font-size:13px;">' + esc(ui.chapterTag(exp)) + '</div>' +
-            '</div>' +
-          '</div>' +
-
-          '<p style="margin:14px 0;line-height:1.8;font-size:14.5px;color:#334155;">' + chem(exp.desc) + '</p>' +
-
-          /* 三步建构导学卡（由原悬念/证据链/排坑转化为学生第一视角思考卡） */
-          (inq.hook && inq.ladder
-            ? '<div class="three-steps" style="margin:16px 0;">' +
-                '<div class="step-card hook">' +
-                  '<div class="k">1 先想一想 · 核心追问</div>' +
-                  '<h4>' + chem(inq.hook.title) + '</h4>' +
-                  '<p>' + chem(inq.hook.desc) + '</p>' +
-                '</div>' +
-                '<div class="step-card ladder">' +
-                  '<div class="k">2 证据链拆解 · 操作 → 现象 → 结论</div>' +
-                  '<h4>' + chem(inq.ladder.title) + '</h4>' +
-                  '<p>' + chem(inq.ladder.desc) + '</p>' +
-                '</div>' +
-                (inq.pit
-                  ? '<div class="step-card pit">' +
-                      '<div class="k">3 考场避坑 · 最易扣分点</div>' +
-                      '<h4>' + chem(inq.pit.title) + '</h4>' +
-                      '<p>' + chem(inq.pit.desc) + '</p>' +
-                    '</div>'
-                  : '') +
-              '</div>'
-            : '') +
-
-          /* 可交互勾选的上海实验操作考规范自检清单 */
-          (pts.length
-            ? '<div style="margin-top:16px;">' +
-                '<h4 style="margin:0 0 8px;font-size:15px;">✅ 上海实验操作考规范步骤自检（点击逐项复盘打卡）</h4>' +
-                '<div class="exp-checklist-grid">' +
-                  pts.map(function (pt, idx) {
-                    var done = CHEM.store.isExpChecked(exp.id, idx);
-                    return '<button type="button" class="exp-selfcheck-item ' + (done ? 'is-done' : '') + '" data-exp-chk="' + idx + '">' +
-                      '<span class="chk-box">' + (done ? '✓' : (idx + 1)) + '</span>' +
-                      '<span>' + chem(pt) + '</span>' +
-                    '</button>';
-                  }).join('') +
-                '</div>' +
-              '</div>'
-            : '') +
-
-          ((exp.formulas || chap.formulas) && (exp.formulas || chap.formulas).length
-            ? '<div style="margin-top:16px;">' +
-                '<h4 style="margin:0 0 8px;font-size:15px;">🧪 核心化学反应方程式 / 定量原理</h4>' +
-                (exp.formulas || chap.formulas).map(function (f) { return '<code class="formula-tag">' + chem(f) + '</code>'; }).join('') +
-              '</div>'
-            : '') +
-
-          (pitfalls.length
-            ? '<div style="margin-top:16px;">' +
-                '<h4 style="margin:0 0 8px;font-size:15px;color:var(--red);">⚡ 易错病句自测（先自己挑错，再点击翻看解析）</h4>' +
-                '<div class="mistake-grid">' +
-                  pitfalls.map(function (p, pi) {
-                    var open = !!revealedPits[pi];
-                    var starKey = 'exp-' + exp.id + '-' + pi;
-                    var starred = CHEM.store.isPitfallStarred(starKey);
-                    return '<div class="card mistake">' +
-                      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-                        '<div class="wrong" style="flex:1;">✗ 找出这句哪里错了：' + chem(p.wrong) + '</div>' +
-                        '<button type="button" class="btn small ' + (starred ? 'primary' : '') + '" data-star-exp-pit="' + starKey + '">' + (starred ? '★ 已收藏' : '☆ 收藏') + '</button>' +
-                      '</div>' +
-                      (open
-                        ? '<div class="why" style="margin-top:8px;"><b>排雷解析：</b>' + chem(p.why) + '</div>'
-                        : '<button type="button" class="pit-reveal-btn" data-open-pit="' + pi + '">🤔 我想好了 → 点击核对排雷解析</button>') +
-                    '</div>';
-                  }).join('') +
-                '</div>' +
-              '</div>'
-            : '') +
-
-          '<div class="callout teal" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
-            '<span>🎯 <strong>学完本实验要点了？</strong>马上去刷几道关联真题检验自己能不能避开陷阱！</span>' +
-            '<div class="pill-row">' +
-              '<a class="btn small teal" href="#/quiz/exp-' + exp.id + '">开始本实验专项自测 →</a>' +
-              '<a class="btn small" href="#/learn/' + mappedLesson + '">去 2D 概念建构课推导</a>' +
-            '</div>' +
-          '</div>' +
-
-          (readyExps.length
-            ? '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">' +
-                '<div class="muted" style="font-size:13px;font-weight:700;margin-bottom:8px;">⚡ 亲手操作 4 大 Three.js 3D 化学沉浸实验台：</div>' +
-                '<div class="pill-row">' +
-                  readyExps.map(function (r) {
-                    return '<a class="btn teal small" href="#/exp/' + r.id + '">' + r.icon + ' #' + String(r.no).padStart(2, '0') + ' ' + esc(r.title) + ' →</a>';
-                  }).join('') +
-                '</div>' +
-              '</div>'
-            : '') +
-        '</div>';
-
-      root.querySelectorAll('[data-exp-chk]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          CHEM.store.toggleExpCheck(exp.id, +btn.getAttribute('data-exp-chk'));
-          renderGuidedBench();
-        });
-      });
-      root.querySelectorAll('[data-open-pit]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          revealedPits[+btn.getAttribute('data-open-pit')] = true;
-          renderGuidedBench();
-        });
-      });
-      root.querySelectorAll('[data-star-exp-pit]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var on = CHEM.store.togglePitfallStar(btn.getAttribute('data-star-exp-pit'));
-          ui.toast(on ? '已收藏到「我的错题本 → 重点关注」' : '已取消重点关注');
-          renderGuidedBench();
-        });
-      });
-    }
-
-    renderGuidedBench();
+    location.hash = '#/lab';
     return;
   }
 
-  /* ---------- 情况 B：完整 Three.js 3D 化学沉浸实验台 ---------- */
   root.classList.add('full');
   var questions = mod.questions || [];
   var qIdx = 0;
@@ -209,7 +66,7 @@ CHEM.views.exp = function (root, id) {
               '<canvas id="inset-canvas" width="240" height="178"></canvas>' +
             '</div>' +
           '</div>' +
-          '<div class="stage-hint" id="exp-hint">拖动空白处 360° 旋转视角 · 滚轮缩放 · 右键或按住 Shift 平移</div>' +
+          '<div class="stage-hint" id="exp-hint">拖动空白处 360° 旋转视角 · 滚轮或双指捏合缩放 · 右键或按住 Shift 平移</div>' +
         '</div>' +
 
         '<aside class="card side">' +
@@ -356,7 +213,9 @@ CHEM.views.exp = function (root, id) {
     if (backBtn) backBtn.addEventListener('click', function () { switchSideTab('lab'); });
   }
 
+  var insetUserToggled = false;
   btnInsetToggle.addEventListener('click', function () {
+    insetUserToggled = true;
     var col = insetEl.classList.toggle('collapsed');
     btnInsetToggle.textContent = col ? '展开' : '收起';
   });
@@ -434,6 +293,10 @@ CHEM.views.exp = function (root, id) {
       insetEl.classList.remove('hidden');
       insetTitleText.textContent = title || '局部放大';
       insetTitleSub.textContent = sub || '';
+      if (!insetUserToggled && window.innerWidth <= 760) {
+        insetEl.classList.add('collapsed');
+        btnInsetToggle.textContent = '展开';
+      }
       return insetCanvas;
     },
     setInsetTitle: function (title, sub) {

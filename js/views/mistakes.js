@@ -77,6 +77,7 @@ CHEM.views.mistakes = function (root) {
         '<div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">' +
           (wrongQs.length ? '<a class="btn teal" href="#/quiz/wrong">🎯 立即重练 ' + wrongQs.length + ' 道错题 →</a>' : '<a class="btn teal" href="#/quiz">🎯 去闯关检测盲区 →</a>') +
           '<button class="btn primary" id="btn-add-note">+ 记一道我的错题</button>' +
+          '<button class="btn" id="btn-backup-mistakes" title="导出备份 JSON 或跨设备恢复学习进度">💾 备份/恢复</button>' +
           '<button class="btn" id="btn-print-mistakes">🖨️ 打印复习单</button>' +
         '</div>' +
       '</div>' +
@@ -254,6 +255,9 @@ CHEM.views.mistakes = function (root) {
       revToggleBtn.addEventListener('click', function () { revealAll = !revealAll; render(); });
     }
     root.querySelector('#btn-add-note').addEventListener('click', openAddModal);
+    root.querySelector('#btn-backup-mistakes').addEventListener('click', function () {
+      ui.openBackupModal(function () { render(); });
+    });
     root.querySelector('#btn-print-mistakes').addEventListener('click', function () {
       revealAll = true;
       render();
