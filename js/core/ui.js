@@ -147,6 +147,30 @@ CHEM.ui = (function () {
             '</table>' +
           '</div>' +
           '<p class="muted" style="font-size:12px;margin:8px 0 0;">口诀：<strong>钾钠铵盐硝酸盐，完全溶解不沉淀；盐酸盐除 AgCl↓，硫酸盐除 BaSO₄↓；碳酸盐和氢氧根，溶者只有钾钠铵（碱另加钡溶钙微）！</strong></p>';
+      } else if (tab === 'oxides') {
+        body =
+          '<div style="max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px;">' +
+            (CHEM.oxideFamilies || []).map(function (f) {
+              return '<div class="derive-box ' + (f.id === 'fake-ox' ? 'highlight' : '') + '">' +
+                '<div class="derive-k">' + esc(f.badge) + ' — ' + esc(f.title) + '</div>' +
+                '<div class="pill-row" style="margin-bottom:6px;">' +
+                  f.examples.map(function (ex) { return '<span class="pill blue">' + chemHtml(ex) + '</span>'; }).join('') +
+                '</div>' +
+                '<div style="font-size:12.6px;line-height:1.65;color:#1e293b;margin-bottom:6px;"><strong>通性归属：</strong>' + chemHtml(f.rule) + '</div>' +
+                '<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12.2px;line-height:1.68;">' +
+                  f.equations.map(function (eq) { return '<div>• ' + chemHtml(eq) + '</div>'; }).join('') +
+                '</div>' +
+                '<div style="font-size:12px;color:#b45309;margin-top:6px;font-weight:700;">⚡ 避坑：' + chemHtml(f.pitfall) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      } else if (tab === 'substances') {
+        body =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<input type="search" id="tb-sub-q" placeholder="筛选常见物质 / 俗名 / 化学式（如：铁锈、纯碱、生石灰、胆矾、水银）…" style="margin:0;flex:1;min-width:220px;padding:7px 11px;font-size:13px;" />' +
+            '<a class="btn small teal" id="tb-goto-sub-lesson" href="#/learn/substances">🧠 去第 10 课遮罩自测 →</a>' +
+          '</div>' +
+          '<div id="tb-sub-list" class="subst-grid" style="max-height:54vh;overflow-y:auto;padding-right:2px;"></div>';
       } else if (tab === 'color') {
         body =
           '<div class="toolbox-cards">' +
@@ -172,27 +196,29 @@ CHEM.ui = (function () {
       } else {
         body =
           '<div class="four-step-strip" style="margin-bottom:12px;">' +
-            '<div class="fstep-item"><span>① 认类别</span><p>分清单质、氧化物、酸、碱、盐（纯碱 Na₂CO₃ 是盐！）</p></div>' +
-            '<div class="fstep-item"><span>② 找通性</span><p>酸五条、碱四条、盐四条；酸性氧化物+碱归碱的通性</p></div>' +
+            '<div class="fstep-item"><span>① 认类别</span><p>分清单质、氧化物、酸、碱、盐（纯碱 Na₂CO₃ 是盐！铁锈是混合物！）</p></div>' +
+            '<div class="fstep-item"><span>② 找通性</span><p>酸五条（含除铁锈）、碱四条（含酸性氧化物）、盐四条</p></div>' +
             '<div class="fstep-item"><span>③ 查条件</span><p>置换看 H 前/前换后且盐可溶；复分解看沉淀/气体/水</p></div>' +
             '<div class="fstep-item"><span>④ 写并配平</span><p>交叉法写化学式，配平原子，标条件与 ↑ ↓</p></div>' +
           '</div>' +
           '<div class="derive-box">' +
             '<div class="derive-k">上海中考高频通性速查</div>' +
             '<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;">' +
-              '<li><strong>金属活动性顺序</strong>：K Ca Na Mg Al Zn Fe Sn Pb <strong>(H)</strong> Cu Hg Ag Pt Au（单质 Fe 置换一律得 +2 价亚铁！）</li>' +
+              '<li><strong>金属活动性顺序</strong>：K Ca Na Mg Al Zn Fe Sn Pb <strong>(H)</strong> Cu Hg Ag Pt Au（单质 Fe 置换一律得 +2 价亚铁；铁锈 Fe₂O₃ 溶酸复分解得 +3 价黄液！）</li>' +
               '<li><strong>气体检验与除杂铁律</strong>：<strong>检验时先验水（白色无水 CuSO₄ 变蓝），除杂时最后干燥除水！</strong>除 CO₂ 中 HCl 用饱和 NaHCO₃ 溶液。</li>' +
             '</ul>' +
           '</div>';
       }
 
       box.innerHTML =
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
           '<h3 style="margin:0;">🧰 化学实战速查工具箱</h3>' +
-          '<div class="seg">' +
-            '<button type="button" class="' + (tab === 'sol' ? 'active' : '') + '" data-tbtab="sol">📋 酸碱盐溶解性表</button>' +
-            '<button type="button" class="' + (tab === 'color' ? 'active' : '') + '" data-tbtab="color">🎨 沉淀与颜色密码</button>' +
-            '<button type="button" class="' + (tab === 'steps' ? 'active' : '') + '" data-tbtab="steps">🧭 写反应四步法</button>' +
+          '<div class="seg" style="flex-wrap:wrap;">' +
+            '<button type="button" class="' + (tab === 'sol' ? 'active' : '') + '" data-tbtab="sol">📋 溶解性表</button>' +
+            '<button type="button" class="' + (tab === 'oxides' ? 'active' : '') + '" data-tbtab="oxides">🧱 氧化物家族</button>' +
+            '<button type="button" class="' + (tab === 'substances' ? 'active' : '') + '" data-tbtab="substances">🏷️ 俗名与化学式</button>' +
+            '<button type="button" class="' + (tab === 'color' ? 'active' : '') + '" data-tbtab="color">🎨 沉淀颜色</button>' +
+            '<button type="button" class="' + (tab === 'steps' ? 'active' : '') + '" data-tbtab="steps">🧭 写反应四步</button>' +
           '</div>' +
           '<button type="button" class="btn small" data-tb-close="1">✕ 关闭</button>' +
         '</div>' +
@@ -204,6 +230,33 @@ CHEM.ui = (function () {
       box.querySelectorAll('[data-tr]').forEach(function (td) {
         td.addEventListener('click', function () { selR = +td.dataset.tr; selC = +td.dataset.tc; renderBox(); });
       });
+      var tbSubQ = box.querySelector('#tb-sub-q');
+      var tbSubList = box.querySelector('#tb-sub-list');
+      if (tbSubQ && tbSubList) {
+        function renderTbSubs() {
+          var kw = tbSubQ.value.trim().toLowerCase();
+          var items = (CHEM.commonSubstances || []).filter(function (it) {
+            if (!kw) return true;
+            return (it.name + ' ' + it.alias + ' ' + it.formula + ' ' + it.cat + ' ' + it.purity + ' ' + it.note).toLowerCase().indexOf(kw) >= 0;
+          });
+          tbSubList.innerHTML = items.length
+            ? items.map(function (it) {
+                var isMix = it.purity === '混合物';
+                return '<div class="subst-card ' + (isMix ? 'is-mix' : '') + '">' +
+                  '<div class="subst-top">' +
+                    '<div><strong class="subst-name">' + esc(it.name) + '</strong><div class="subst-alias">俗名/常见物：<span>' + esc(it.alias) + '</span></div></div>' +
+                    '<div style="text-align:right;"><div class="subst-formula">' + chemHtml(it.formula) + '</div><span class="pill ' + (isMix ? 'orange' : 'teal') + '" style="padding:1px 7px;font-size:10.5px;">' + esc(it.purity + ' · ' + it.cat) + '</span></div>' +
+                  '</div>' +
+                  '<p class="subst-note">' + chemHtml(it.note) + '</p>' +
+                '</div>';
+              }).join('')
+            : '<div class="muted" style="padding:18px;">未找到匹配物质</div>';
+        }
+        tbSubQ.addEventListener('input', renderTbSubs);
+        renderTbSubs();
+        var goSubBtn = box.querySelector('#tb-goto-sub-lesson');
+        if (goSubBtn) goSubBtn.addEventListener('click', function () { mask.remove(); });
+      }
       box.querySelector('[data-tb-close]').addEventListener('click', function () { mask.remove(); });
     }
 
@@ -212,20 +265,19 @@ CHEM.ui = (function () {
     root.appendChild(mask);
   }
 
-  /* 全站即时搜索弹窗：覆盖 20 知识节点 + 10 节概念课 + 12 大 3D 实验 + 92 条易错卡 + 80 道真题 */
+  /* 全站即时搜索弹窗：覆盖 28 种常见物质俗名 + 20 知识节点 + 11 节概念课 + 12 大 3D 实验 + 84 道真题 */
   function openSearch(initialQuery) {
     var root = document.getElementById('modal-root');
     if (!root) return;
-    // 若已打开搜索弹窗则直接聚焦更新
     var existing = root.querySelector('.omni-search-mask');
     if (existing) existing.remove();
 
-    var HOT_TAGS = ['金刚石', '除杂', '溶解度', '中和', '化合价', '一氧化碳', '粗盐', '玻璃钢', '复分解', '红磷'];
+    var HOT_TAGS = ['铁锈', '纯碱', '生石灰', '胆矾', '金刚石', '除杂', '溶解度', '中和', '一氧化碳', '玻璃钢'];
     var mask = h(
       '<div class="modal-mask omni-search-mask">' +
         '<div class="modal toolbox-modal omni-modal">' +
           '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
-            '<input id="omni-input" type="search" placeholder="输入任意考点、化学式、实验、易错词（如：金刚石 / 除杂 / BaSO4 / 仰视）…" style="margin:0;flex:1;font-size:14.5px;font-weight:600;" />' +
+            '<input id="omni-input" type="search" placeholder="输入任意俗名、物质、化学式、实验、考点（如：铁锈 / 小苏打 / Fe2O3 / 除杂）…" style="margin:0;flex:1;font-size:14.5px;font-weight:600;" />' +
             '<button type="button" class="btn small" id="omni-close">关闭 Esc</button>' +
           '</div>' +
           '<div id="omni-hot" class="pill-row" style="margin-bottom:10px;">' +
@@ -256,14 +308,33 @@ CHEM.ui = (function () {
       if (!q) {
         resultsEl.innerHTML =
           '<div class="muted" style="text-align:center;padding:24px 12px;font-size:13.2px;">' +
-            '💡 支持跨全站同步检索：<strong>20 个教材知识节点</strong> · <strong>10 节 2D 概念建构课</strong> · <strong>12 大 3D 实验台</strong> · <strong>92 条易错排雷卡</strong> · <strong>80 道闯关母题</strong>。<br>点击上方热搜词或输入化学式（如 <code>CuSO4</code>、<code>Na2CO3</code>）即可秒级直达！' +
+            '💡 支持跨全站同步检索：<strong>28 种常见物质俗名与化学式</strong> · <strong>20 个教材知识节点</strong> · <strong>11 节 2D 概念建构课</strong> · <strong>12 大 3D 实验台</strong> · <strong>84 道闯关母题</strong>。<br>点击上方热搜词（如 <code>铁锈</code>、<code>纯碱</code>、<code>胆矾</code>）或输入化学式即可秒级直达！' +
           '</div>';
         return;
       }
 
       var groups = [];
 
-      // 1) 10 节概念建构课
+      // 0) 28 种常见物质 · 俗名 / 主要成分与化学式直达卡
+      var subs = (CHEM.commonSubstances || []).filter(function (s) {
+        return norm(s.name + ' ' + s.alias + ' ' + s.formula + ' ' + s.cat + ' ' + s.purity + ' ' + s.note).indexOf(q) >= 0;
+      });
+      if (subs.length) {
+        groups.push({
+          title: '🏷️ 常见物质 · 俗名与化学式关系 (' + subs.length + ')',
+          items: subs.map(function (s) {
+            return {
+              badge: s.purity + ' · ' + s.cat,
+              badgeCls: s.purity === '混合物' ? 'orange' : 'teal',
+              title: s.name + '（俗名/常见物：' + s.alias + '） → ' + s.formula,
+              sub: s.note,
+              href: '#/learn/substances'
+            };
+          })
+        });
+      }
+
+      // 1) 11 节概念建构课
       var lessons = (CHEM.lessonsMeta || []).filter(function (l) {
         return norm(l.no + ' ' + l.short + ' ' + l.sub + ' ' + (l.kw || '')).indexOf(q) >= 0;
       });

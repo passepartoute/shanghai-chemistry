@@ -29,10 +29,10 @@ CHEM.views.help = function (root) {
       '</div>' +
 
       '<div class="card card-pad">' +
-        '<h4>🧠 第二步：进 10 节概念建构课亲手推一遍</h4>' +
+        '<h4>🧠 第二步：进 11 节概念建构课亲手推一遍</h4>' +
         '<ul>' +
-          '<li>在 <a href="#/learn">概念建构课</a> 里，先自己选阴阳离子交叉拼化学式、拖动滑块看中和微观 <code>H⁺/OH⁻</code> 消长与三条溶解度曲线降温析晶、亲手演练 <code>CO</code> 还原防爆先后顺序与洗气除杂连接。</li>' +
-          '<li>第 10 课与顶栏「🧰 速查箱」内置了<strong>可点击的酸碱盐溶解性互动表</strong>，写复分解方程式拿不准沉淀颜色时随时点开核对。</li>' +
+          '<li>在 <a href="#/learn">概念建构课</a> 里，先自己选阴阳离子交叉拼化学式、拖动滑块看中和微观消长与溶解度曲线、演练稀盐酸除铁锈、<code>CO</code> 还原防爆先后顺序与洗气除杂连接。</li>' +
+          '<li><strong>第 10 课《认清物质真身》</strong>与顶栏「🧰 速查箱」专门收录了<strong>氧化物家族三大分支归属、钙三角/钠三碱转化图与 28 种常见物质俗名-化学式遮罩自测卡</strong>。</li>' +
         '</ul>' +
       '</div>' +
 
@@ -45,7 +45,7 @@ CHEM.views.help = function (root) {
       '</div>' +
 
       '<div class="card card-pad">' +
-        '<h4>🎯 第四步：80 题带提示闯关 + 错题本清零</h4>' +
+        '<h4>🎯 第四步：84 题带提示闯关 + 错题本清零</h4>' +
         '<ul>' +
           '<li>去 <a href="#/quiz">闯关练习</a>（支持键盘 <code>1~4</code> / <code>A~D</code> 秒选、<code>H</code> 看提示、<code>Enter</code> 下一题），20 章节与 12 实验 100% 全覆盖。</li>' +
           '<li>答错的题自动收进 <a href="#/mistakes">我的错题本</a>，考前点「📕 错题再练」，独立答对一题就自动消掉一题！换设备前可点右上角「💾 导出备份」。</li>' +
@@ -58,27 +58,27 @@ CHEM.views.help = function (root) {
       '<div class="roadmap-grid">' +
         '<div class="roadmap-col">' +
           '<h4>🌱 八年级同步打底路线</h4>' +
-          '<p>元素符号与化合价交叉法（概念课 01）→ O₂/CO₂ 制取与启普发生器 3D 台（实验 #01/#02）→ CO 还原防爆沙盒（概念课 08）→ 质量守恒密闭天平。</p>' +
+          '<p>元素符号与化合价交叉法（概念课 01）+ 常见物质俗名与氧化物归属（概念课 10）→ O₂/CO₂ 制取 3D 台（实验 #01/#02）→ CO 还原防爆沙盒（概念课 08）。</p>' +
           '<div class="pill-row" style="margin-top:10px;">' +
             '<a class="btn small teal" href="#/learn/formula">01 写对化学式 →</a>' +
-            '<a class="btn small" href="#/learn/co-reduce">08 CO还原防爆 →</a>' +
+            '<a class="btn small teal" href="#/learn/substances">10 俗名与氧化物 →</a>' +
             '<a class="btn small" href="#/exp/gas-prep">3D 制取气体 →</a>' +
           '</div>' +
         '</div>' +
 
         '<div class="roadmap-col">' +
           '<h4>🚀 九年级溶液与酸碱盐突破</h4>' +
-          '<p>三条溶解度曲线降温结晶（概念课 07）+ 粗盐提纯与溶液配制仰俯视 3D 台（实验 #06/#07）→ 指示剂湿试纸 &amp; 中和微观粒子 &amp; 复分解沙盒（概念课 02~05）。</p>' +
+          '<p>三条溶解度曲线降温结晶（概念课 07）+ 粗盐提纯与溶液配制仰俯视 3D 台（实验 #06/#07）→ 指示剂湿试纸、中和微观粒子、除铁锈与复分解沙盒（概念课 02~05）。</p>' +
           '<div class="pill-row" style="margin-top:10px;">' +
             '<a class="btn small teal" href="#/learn/solubility">07 溶解度曲线 →</a>' +
-            '<a class="btn small teal" href="#/learn/displacement">05 复分解沙盒 →</a>' +
+            '<a class="btn small teal" href="#/learn/displacement">05 除铁锈复分解 →</a>' +
             '<a class="btn small" href="#/exp/neutralization">3D 中和滴定 →</a>' +
           '</div>' +
         '</div>' +
 
         '<div class="roadmap-col">' +
           '<h4>🏆 考前冲刺排雷路线</h4>' +
-          '<p>金属活动性与洗气除杂拼装（概念课 06/09/10）→ 80 题库随机抽题闯关刷出盲区 → 打开「我的错题本」重练清零并打印专属复习单。</p>' +
+          '<p>金属活动性与洗气除杂拼装（概念课 06/09/11）→ 84 题库随机抽题闯关刷出盲区 → 打开「我的错题本」重练清零并打印专属复习单。</p>' +
           '<div class="pill-row" style="margin-top:10px;">' +
             '<a class="btn small teal" href="#/learn/gas-purify">09 洗气除杂拼装 →</a>' +
             '<a class="btn small primary" href="#/quiz">🔥 综合闯关 →</a>' +

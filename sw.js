@@ -2,7 +2,7 @@
    2026 上海初中化学自学建构平台 · PWA Service Worker
    策略：Network-First（优先获取线上最新题库与实验逻辑）+ 离线缓存兜底（断网完全可用）
    ========================================================================= */
-var CACHE_NAME = 'shanghai-chem-2026-v4';
+var CACHE_NAME = 'shanghai-chem-2026-v5';
 var PRECACHE_ASSETS = [
   './',
   './index.html',

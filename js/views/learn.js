@@ -2,32 +2,34 @@
    视图：概念建构互动课堂（#/learn 或 #/learn/:lessonId）
    面向学生自学建构：“别急着死记硬背，先亲手看见反应怎么发生。”
    - 桌面端左侧粘性学习进度与章节导航 + 移动端顶部粘性章节选择器
-   - 10 节轻量 2D SVG / 微观粒子互动推导课：
+   - 11 节轻量 2D SVG / 微观粒子互动推导课：
      01 化学式写正确（化合价与交叉约简拼装器）
      02 看见酸碱性（指示剂点滴板与 pH 试纸润湿排坑）
      03 走进微观世界（中和反应宏-微-符三重表征）
      04 没现象也反应（酸性氧化物与碱 · 四步配平检验器）
-     05 判断反应发生（复分解反应离子配对沙盒 · 含不反应反例）
+     05 判断反应发生（复分解反应沙盒 · 含金属氧化物除铁锈与不反应反例）
      06 谁更活泼（金属活动性冒泡梯度与置换质量变化）
      07 读懂三条曲线（KNO₃ / NaCl / Ca(OH)₂ 溶解度曲线与降温结晶定量计算）
      08 严控操作先后（CO 高温还原 CuO 防爆防毒防倒吸顺序沙盒）
      09 压轴洗气拼装（“先验水后除水”与“长进短出”气体检验除杂挑战）
-     10 串成知识网（写反应四步法 & 可点击酸碱盐溶解性互动表）
+     10 认清物质真身（氧化物家族归属 · 钙三角/钠三碱 · 28种常见物质俗名与化学式自测）
+     11 串成知识网（写反应四步法 & 可点击酸碱盐溶解性互动表）
    ========================================================================= */
 window.CHEM = window.CHEM || {};
 CHEM.views = CHEM.views || {};
 
 CHEM.lessonsMeta = [
-  { id: 'formula',        no: '01', short: '化学式写正确', sub: '化合价与交叉法',         chapters: ['c01', 'c02', 'c10'], quiz: 'formula',   kw: '化合价 交叉法 硫酸铝 亚铁 铁 括号 原子团' },
-  { id: 'indicator',      no: '02', short: '看见酸碱性',   sub: '指示剂与 pH 试纸',       chapters: ['c15'],               quiz: 'indicator', kw: '石蕊 酚酞 pH试纸 润湿误差 纯碱碳酸钠显碱性' },
-  { id: 'neutralization', no: '03', short: '走进微观世界', sub: '中和反应粒子消长',       chapters: ['c09', 'c16'],        quiz: 'indicator', kw: '中和反应 氢离子 氢氧根 水分子 溶质成分' },
-  { id: 'acid-oxide',     no: '04', short: '没现象也反应', sub: '酸性氧化物与碱',         chapters: ['c06', 'c12'],        quiz: 'salt',      kw: '二氧化碳 二氧化硫 三氧化硫 氢氧化钠变质 配平' },
-  { id: 'displacement',   no: '05', short: '判断反应发生', sub: '复分解离子沙盒',         chapters: ['c16'],               quiz: 'salt',      kw: '复分解 沉淀 气体 水 蓝色氢氧化铜 红褐色氢氧化铁 氯化银' },
-  { id: 'metal',          no: '06', short: '谁更活泼',     sub: '金属活动性与置换',       chapters: ['c18'],               quiz: 'metal',     kw: '金属活动性顺序 镁锌铁铜 浅绿色亚铁 湿法炼铜 三取中' },
-  { id: 'solubility',     no: '07', short: '读懂三条曲线', sub: '溶解度与降温结晶',       chapters: ['c13', 'c14'],        quiz: 'solution',  kw: '溶解度曲线 硝酸钾 氯化钠 熟石灰氢氧化钙 降温结晶 蒸发结晶 溶质质量分数 饱和溶液' },
-  { id: 'co-reduce',      no: '08', short: '严控操作先后', sub: 'CO还原CuO防爆防毒',      chapters: ['c03', 'c11', 'c17'], quiz: 'metal',     kw: '一氧化碳还原氧化铜 先通CO排空气 爆炸极限 尾气点燃 碳单质' },
-  { id: 'gas-purify',     no: '09', short: '压轴洗气拼装', sub: '先验水后除水·长进短出', chapters: ['c04', 'c05', 'c07', 'c08', 'c20'], quiz: 'gas', kw: '气体检验 气体除杂 无水硫酸铜验水 浓硫酸干燥 碳酸氢钠除HCl 长进短出' },
-  { id: 'summary',        no: '10', short: '串成知识网',   sub: '四步法与溶解性表',       chapters: ['c19', 'c20'],        quiz: 'all',       kw: '酸碱盐溶解性表 口诀 特征沉淀颜色 推断题四步法' }
+  { id: 'formula',        no: '01', short: '化学式写正确', sub: '化合价与交叉法',           chapters: ['c01', 'c10'],               quiz: 'formula',   kw: '化合价 交叉法 硫酸铝 亚铁 铁 括号 原子团' },
+  { id: 'indicator',      no: '02', short: '看见酸碱性',   sub: '指示剂与 pH 试纸',         chapters: ['c15'],                      quiz: 'indicator', kw: '石蕊 酚酞 pH试纸 润湿误差 纯碱碳酸钠显碱性' },
+  { id: 'neutralization', no: '03', short: '走进微观世界', sub: '中和反应粒子消长',         chapters: ['c09', 'c16'],               quiz: 'indicator', kw: '中和反应 氢离子 氢氧根 水分子 溶质成分' },
+  { id: 'acid-oxide',     no: '04', short: '没现象也反应', sub: '酸性氧化物与碱',           chapters: ['c06', 'c12'],               quiz: 'salt',      kw: '二氧化碳 二氧化硫 三氧化硫 氢氧化钠变质 配平' },
+  { id: 'displacement',   no: '05', short: '判断反应发生', sub: '除铁锈与复分解沙盒',       chapters: ['c15', 'c16'],               quiz: 'salt',      kw: '复分解 金属氧化物 稀盐酸除铁锈 氧化铁 氧化铜 沉淀 气体 水 蓝色氢氧化铜 红褐色氢氧化铁' },
+  { id: 'metal',          no: '06', short: '谁更活泼',     sub: '金属活动性与置换',         chapters: ['c18'],                      quiz: 'metal',     kw: '金属活动性顺序 镁锌铁铜 浅绿色亚铁 湿法炼铜 三取中' },
+  { id: 'solubility',     no: '07', short: '读懂三条曲线', sub: '溶解度与降温结晶',         chapters: ['c13', 'c14'],               quiz: 'solution',  kw: '溶解度曲线 硝酸钾 氯化钠 熟石灰氢氧化钙 降温结晶 蒸发结晶 溶质质量分数 饱和溶液' },
+  { id: 'co-reduce',      no: '08', short: '严控操作先后', sub: 'CO还原CuO防爆防毒',        chapters: ['c03', 'c11', 'c17'],        quiz: 'metal',     kw: '一氧化碳还原氧化铜 先通CO排空气 爆炸极限 尾气点燃 碳单质' },
+  { id: 'gas-purify',     no: '09', short: '压轴洗气拼装', sub: '先验水后除水·长进短出',   chapters: ['c04', 'c05', 'c07', 'c08', 'c20'], quiz: 'gas', kw: '气体检验 气体除杂 无水硫酸铜验水 浓硫酸干燥 碳酸氢钠除HCl 长进短出' },
+  { id: 'substances',     no: '10', short: '认清物质真身', sub: '氧化物归属与俗名化学式',   chapters: ['c02', 'c15', 'c19'],        quiz: 'formula',   kw: '氧化物 金属氧化物 铁锈 氧化铁 生石灰 熟石灰 消石灰 纯碱 苏打 小苏打 烧碱 火碱 苛性钠 干冰 水银 胆矾 蓝矾 铜绿 盐酸 双氧水 钙三角' },
+  { id: 'summary',        no: '11', short: '串成知识网',   sub: '四步法与溶解性表',         chapters: ['c19', 'c20'],               quiz: 'all',       kw: '酸碱盐溶解性表 口诀 特征沉淀颜色 推断题四步法' }
 ];
 
 CHEM.views.learn = function (root, targetLesson) {
@@ -106,8 +108,26 @@ CHEM.views.learn = function (root, targetLesson) {
   ];
   var stOxide = { idx: 0, passed: false, step: 1, showVerify: false };
 
-  // 05 复分解反应离子沙盒
+  // 05 复分解反应离子沙盒（含金属氧化物除铁锈 / 氧化铜溶酸）
   var DISP_PAIRS = [
+    {
+      id: 'fe2o3-hcl', tag: '金属氧化物 + 酸（除铁锈）', title: 'Fe₂O₃ + 6HCl',
+      canReact: true, condBadge: '✓ 有水生成 · 红棕固溶变黄',
+      preColor: '#e0f2fe', postColor: '#fde047', effect: 'dissolve-rust',
+      preIons: ['Fe₂O₃(红棕铁锈主成分)', 'H⁺', 'Cl⁻'],
+      postIons: ['Fe³⁺(黄色+3价!)', 'Cl⁻', 'H₂O'],
+      eq: 'Fe₂O₃ + 6HCl == 2FeCl₃ + 3H₂O',
+      phenom: '【稀盐酸除铁锈】红棕色固体逐渐溶解，无色溶液变为【黄色】（复分解价不变：+3 价 Fe₂O₃ 生成 +3 价黄色 FeCl₃，无气泡！注意：单质铁 Fe+2HCl 置换才冒泡得浅绿 FeCl₂，且除锈不可久泡酸中！）。'
+    },
+    {
+      id: 'cuo-h2so4', tag: '金属氧化物 + 酸', title: 'CuO + H₂SO₄',
+      canReact: true, condBadge: '✓ 有水生成 · 黑固溶变蓝',
+      preColor: '#e0f2fe', postColor: '#60a5fa', effect: 'dissolve-cuo',
+      preIons: ['CuO(黑色金属氧化物)', 'H⁺', 'SO₄²⁻'],
+      postIons: ['Cu²⁺(蓝色+2价!)', 'SO₄²⁻', 'H₂O'],
+      eq: 'CuO + H₂SO₄ == CuSO₄ + H₂O',
+      phenom: '黑色氧化铜粉末逐渐溶解，无色溶液变成特征【蓝色】（生成水合铜离子 Cu²⁺），体现“酸 + 金属氧化物 → 盐 + 水”通性！'
+    },
     {
       id: 'caco3-hcl', tag: '碳酸盐 + 酸', title: 'CaCO₃ + 2HCl',
       canReact: true, condBadge: '✓ 有气体和水生成',
@@ -141,7 +161,7 @@ CHEM.views.learn = function (root, targetLesson) {
       preColor: '#e0f2fe', postColor: '#e0f2fe', effect: 'ppt-white',
       preIons: ['Na⁺', 'Cl⁻', 'Ag⁺', 'NO₃⁻'],
       postIons: ['AgCl↓(白沉·不溶于酸)', 'Na⁺', 'NO₃⁻'],
-      eq: 'NaCl + AgNO₃ == AgCl₂?'.replace('AgCl₂?', 'AgCl↓ + NaNO₃'),
+      eq: 'NaCl + AgNO₃ == AgCl↓ + NaNO₃',
       phenom: '两杯无色溶液混合瞬间产生【白色凝乳状沉淀】AgCl↓，再滴加稀硝酸沉淀依然不溶解！'
     },
     {
@@ -154,7 +174,7 @@ CHEM.views.learn = function (root, targetLesson) {
       phenom: '混合后无沉淀、无气泡、无水生成！四种离子在水中依然各自自由游动，没有任何离子浓度减小，复分解反应不发生！'
     }
   ];
-  var stDisp = { idx: 1, mixed: false };
+  var stDisp = { idx: 0, mixed: false };
 
   // 06 金属活动性与置换
   var METALS = [
@@ -169,13 +189,15 @@ CHEM.views.learn = function (root, targetLesson) {
   var stCurve = { sol: 'kno3', temp: 60, mass: 90, caMass: 0.14 };
 
   // 08 CO 高温还原 CuO 操作顺序防爆沙盒
-  // phase: 0 未开始, 1 已点尾气灯, 2 已通CO排尽空气, 3 正在高温加热反应, 4 已先熄喷灯停止加热, 5 冷却后停CO满分完成
   var stCo = { phase: 0, tailOn: false, coOn: false, lampOn: false, doneCu: false, alertKind: 'info', alertTitle: '等待按安全规程操作…', alertDesc: '请思考：CO 具有【可燃性（混空气受热易爆炸）】与【剧毒性】。下方 5 个操作按钮应该按什么先后顺序点击？你也可以故意点错试一试会发生什么事故！' };
 
   // 09 气体检验与除杂洗气拼装台
   var stGas = { task: 'purify', t1: 'cuso4', t2: 'lime', p1: 'nahco3', p2: 'h2so4', dir: 'long-in', checked: false };
 
-  // 10 溶解性互动表选中格
+  // 10 氧化物家族归属 & 钙三角/钠三碱 & 常见物质俗名-化学式关系自测台
+  var stSubst = { oxIdx: 0, triad: 'ca', edgeIdx: 1, group: 'all', q: '', maskQuiz: false, revealed: {} };
+
+  // 11 溶解性互动表选中格
   var stSolCell = { r: 4, c: 3 }; // 默认选中 BaSO₄（白色不溶于酸沉淀）
 
   /* ==================== 工具函数 ==================== */
@@ -213,10 +235,10 @@ CHEM.views.learn = function (root, targetLesson) {
       '<div class="learn-hero-copy">' +
         '<div class="eyebrow">2026 上海初中化学 · 学生自学建构课堂（沪科技版五四学制）</div>' +
         '<h1 class="learn-hero-title">别急着死记硬背，先亲手<span>看见反应</span>。</h1>' +
-        '<p class="page-sub">把上海初中化学最易失分的化合价写式、指示剂盲区、中和微观粒子、无现象反应、复分解判据、溶解度曲线、CO还原防爆与洗气除杂拆成 <strong>10 节可动手操作的 2D 微实验</strong>。先预测 → 再动手 → 看懂本质 → 闯关巩固。</p>' +
+        '<p class="page-sub">把上海初中化学最易失分的化合价写式、指示剂盲区、中和微观粒子、酸性氧化物、金属氧化物除铁锈、复分解判据、溶解度曲线、CO还原防爆、洗气除杂及<strong>常见物质俗名与氧化物归属</strong>拆成 <strong>11 节可动手操作的 2D 微实验</strong>。</p>' +
         '<div class="pill-row" style="margin-top:12px;">' +
           '<button type="button" class="btn teal" id="btn-hero-start">从第 01 课开始推导 ↓</button>' +
-          '<a class="btn primary" href="#/quiz">🎯 直接去闯关自测（80 题）→</a>' +
+          '<a class="btn primary" href="#/quiz">🎯 直接去闯关自测（' + CHEM.quizzes.length + ' 题）→</a>' +
           '<a class="btn" href="#/map">🗺️ 查看 20 模块依赖地图</a>' +
         '</div>' +
       '</div>' +
@@ -239,7 +261,7 @@ CHEM.views.learn = function (root, targetLesson) {
     /* 移动端粘性章节选择栏 */
     '<div class="learn-mobile-bar" id="learn-mobile-bar"></div>' +
 
-    /* 主体双栏：左侧粘性进度导航 + 右侧 10 节互动建构课 */
+    /* 主体双栏：左侧粘性进度导航 + 右侧 11 节互动建构课 */
     '<div class="learn-layout">' +
       '<aside class="card learn-sidebar" id="learn-sidebar" aria-label="概念建构课章节"></aside>' +
       '<div class="learn-stream">' +
@@ -252,6 +274,7 @@ CHEM.views.learn = function (root, targetLesson) {
         '<section class="card learn-card" id="lesson-solubility"></section>' +
         '<section class="card learn-card" id="lesson-co-reduce"></section>' +
         '<section class="card learn-card" id="lesson-gas-purify"></section>' +
+        '<section class="card learn-card" id="lesson-substances"></section>' +
         '<section class="card learn-card" id="lesson-summary"></section>' +
       '</div>' +
     '</div>';
@@ -849,14 +872,22 @@ CHEM.views.learn = function (root, targetLesson) {
     bindLessonFooter(box, LESSONS[3]);
   }
 
-  /* ==================== 第 05 课：复分解反应离子配对沙盒 ==================== */
+  /* ==================== 第 05 课：除铁锈与复分解反应离子配对沙盒 ==================== */
   function renderLessonDisplacement() {
     var box = root.querySelector('#lesson-displacement');
     var pair = DISP_PAIRS[stDisp.idx];
 
     var effectSvg = '';
     if (stDisp.mixed) {
-      if (pair.effect === 'bubbles') {
+      if (pair.effect === 'dissolve-rust') {
+        effectSvg =
+          '<text x="130" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">红棕固溶 · 黄色 Fe³⁺(+3价)</text>' +
+          '<text x="130" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#a16207">复分解价不变 · 无气泡</text>';
+      } else if (pair.effect === 'dissolve-cuo') {
+        effectSvg =
+          '<text x="130" y="108" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">黑色固溶 · 蓝色 Cu²⁺(+2价)</text>' +
+          '<text x="130" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">酸 + 金属氧化物 → 盐 + 水</text>';
+      } else if (pair.effect === 'bubbles') {
         effectSvg =
           '<circle cx="96" cy="126" r="5" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>' +
           '<circle cx="122" cy="102" r="6" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>' +
@@ -874,25 +905,35 @@ CHEM.views.learn = function (root, targetLesson) {
       } else if (pair.effect === 'ppt-white') {
         effectSvg =
           '<path d="M64,134 Q98,125 130,132 T196,132 L196,162 L64,162 Z" fill="#f8fafc" stroke="#94a3b8"/>' +
-          '<text x="130" y="151" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">白色沉淀 AgCl↓（不溶于酸）</text>';
+          '<text x="130" y="151" text-anchor="middle" font-size="11.2" font-weight="800" fill="#334155">白色 AgCl↓（不溶于酸）</text>';
       } else {
         effectSvg =
-          '<text x="130" y="114" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">四种离子依然各自游离 · 无变化</text>';
+          '<text x="130" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#64748b">四种离子照旧游离 · 无变化</text>';
       }
     } else {
-      effectSvg = '<text x="130" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">先预测：混合后能不能反应？</text>';
+      if (pair.effect === 'dissolve-rust') {
+        effectSvg =
+          '<ellipse cx="130" cy="153" rx="32" ry="7" fill="#b45309"/>' +
+          '<text x="130" y="106" text-anchor="middle" font-size="11.2" font-weight="800" fill="#7c2d12">杯底：红棕 Fe₂O₃ 固体</text>';
+      } else if (pair.effect === 'dissolve-cuo') {
+        effectSvg =
+          '<ellipse cx="130" cy="153" rx="32" ry="7" fill="#1e293b"/>' +
+          '<text x="130" y="106" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e293b">杯底：黑色 CuO 粉末</text>';
+      } else {
+        effectSvg = '<text x="130" y="114" text-anchor="middle" font-size="11.8" font-weight="800" fill="#334155">先预测：混合后能否反应？</text>';
+      }
     }
 
     box.innerHTML =
       '<div class="learn-card-head">' +
         '<span class="lesson-badge">05 · 从现象反推条件</span>' +
-        '<h2>复分解反应判断沙盒：不是所有化合物“交换成分”都能反应！</h2>' +
-        '<p class="muted">复分解反应（AB + CD → AD + CB，双交换、价不变）必须满足硬门槛：<strong>生成物中有沉淀、气体或水</strong>（且碱+盐、盐+盐反应要求反应物都可溶）。先预测下面 5 组，再点击混合检验！</p>' +
+        '<h2>除铁锈与复分解判断沙盒：金属氧化物溶酸变色 vs 沉淀气体水判据</h2>' +
+        '<p class="muted">复分解反应（AB + CD → AD + CB，<strong>双交换、价不变</strong>）涵盖<strong>金属氧化物 + 酸（如稀盐酸除铁锈、氧化铜溶酸）</strong>以及酸碱盐之间的交换反应，硬门槛是<strong>生成物中有沉淀、气体或水</strong>。先预测下面 7 组，再点击混合检验！</p>' +
       '</div>' +
 
       '<div class="learn-split">' +
         '<div>' +
-          '<div class="ctrl-group-label">① 选择一组反应物（含 1 组不反应反例）</div>' +
+          '<div class="ctrl-group-label">① 选择一组反应物（含除铁锈、氧化铜溶酸与不反应反例）</div>' +
           '<div class="sol-card-grid">' +
             DISP_PAIRS.map(function (p, i) {
               return '<button type="button" class="sol-pick-btn ' + (i === stDisp.idx ? 'active' : '') + '" data-dp="' + i + '">' +
@@ -1548,7 +1589,223 @@ CHEM.views.learn = function (root, targetLesson) {
     bindLessonFooter(box, LESSONS[8]);
   }
 
-  /* ==================== 第 10 课：写反应四步法 & 互动酸碱盐溶解性速查表 ==================== */
+  /* ==================== 第 10 课：氧化物家族归属 · 钙三角/钠三碱 · 常见物质俗名与化学式关系 ==================== */
+  var TRIAD_MODELS = {
+    ca: {
+      name: '“钙三角”转化链（生石灰 → 熟石灰 → 碳酸钙）',
+      nodes: [
+        { x: 180, y: 34,  f: 'CaO',      alias: '生石灰（金属氧化物）', color: '#fef3c7', stroke: '#d97706' },
+        { x: 70,  y: 152, f: 'Ca(OH)₂',  alias: '熟石灰/消石灰（碱）', color: '#e0f2fe', stroke: '#0284c7' },
+        { x: 290, y: 152, f: 'CaCO₃',    alias: '石灰石主成分（盐）',  color: '#f0fdfa', stroke: '#0d9488' }
+      ],
+      edges: [
+        { label: '① 生石灰加水放热', from: 0, to: 1, eq: 'CaO + H₂O == Ca(OH)₂', desc: '白色块状【生石灰 CaO（金属氧化物）】吸水剧烈放热变成粉末状【熟石灰 Ca(OH)₂（微溶碱）】——这就是食品生石灰干燥剂与自热火锅发热包的原理！' },
+        { label: '② 石灰水通 CO₂ 变浑', from: 1, to: 2, eq: 'Ca(OH)₂ + CO₂ == CaCO₃↓ + H₂O', desc: '澄清石灰水（混合物，溶质为熟石灰 Ca(OH)₂）遇到【酸性氧化物 CO₂】生成白色碳酸钙沉淀——检验 CO₂ 及久置生石灰干燥剂最终结块变质的反应！' },
+        { label: '③ 高温煅烧石灰石', from: 2, to: 0, eq: 'CaCO₃ ==(高温)== CaO + CO₂↑', desc: '工业上高温煅烧石灰石（主要成分 CaCO₃，盐）制取生石灰 CaO 并副产二氧化碳（分解反应）。' }
+      ]
+    },
+    na: {
+      name: '“钠三碱”真假碱辨析（火碱 ↔ 纯碱 ↔ 小苏打）',
+      nodes: [
+        { x: 180, y: 34,  f: 'NaOH',     alias: '火碱/烧碱/苛性钠（真碱!）', color: '#fae8ff', stroke: '#a21caf' },
+        { x: 70,  y: 152, f: 'Na₂CO₃',   alias: '纯碱/苏打（其实是盐!）',   color: '#fef3c7', stroke: '#d97706' },
+        { x: 290, y: 152, f: 'NaHCO₃',   alias: '小苏打（酸式盐!）',        color: '#f0fdfa', stroke: '#0d9488' }
+      ],
+      edges: [
+        { label: '① 火碱敞口吸收 CO₂ 变质', from: 0, to: 1, eq: '2NaOH + CO₂ == Na₂CO₃ + H₂O', desc: '【火碱 NaOH（强碱）】敞口放置吸收空气中的酸性氧化物 CO₂ 变质为【纯碱 Na₂CO₃（盐）】！注意两者水溶液都显碱性都能使酚酞变红！' },
+        { label: '② 工业纯碱制火碱', from: 1, to: 0, eq: 'Na₂CO₃ + Ca(OH)₂ == CaCO₃↓ + 2NaOH', desc: '盐 + 碱 → 新盐 + 新碱（复分解反应）：我国化工先驱侯德榜“侯氏制碱法”制出的“碱”正是纯碱 Na₂CO₃，再加熟石灰可制得烧碱 NaOH！' },
+        { label: '③ 小苏打受热分解成纯碱', from: 2, to: 1, eq: '2NaHCO₃ ==(△)== Na₂CO₃ + H₂O + CO₂↑', desc: '【小苏打 NaHCO₃】受热易分解产生 CO₂ 使馒头糕点疏松多孔，也能与胃酸（HCl）反应治疗胃酸过多（NaHCO₃ + HCl == NaCl + H₂O + CO₂↑）。' }
+      ]
+    }
+  };
+
+  function renderSubstCardsOnly(box) {
+    var wrap = box.querySelector('#subst-cards-wrap');
+    var countEl = box.querySelector('#subst-count');
+    if (!wrap) return;
+    var all = CHEM.commonSubstances || [];
+    var kw = stSubst.q.trim().toLowerCase();
+    var filtered = all.filter(function (it) {
+      if (stSubst.group !== 'all' && it.group !== stSubst.group) return false;
+      if (!kw) return true;
+      return (it.name + ' ' + it.alias + ' ' + it.formula + ' ' + it.cat + ' ' + it.purity + ' ' + it.note).toLowerCase().indexOf(kw) >= 0;
+    });
+    if (countEl) countEl.textContent = '共 ' + filtered.length + ' 项';
+
+    if (!filtered.length) {
+      wrap.innerHTML = '<div class="muted" style="padding:18px;text-align:center;">未匹配到该物质，试试搜“铁锈”“纯碱”“生石灰”“胆矾”或“水银”。</div>';
+      return;
+    }
+
+    wrap.innerHTML = filtered.map(function (it) {
+      var hidden = stSubst.maskQuiz && !stSubst.revealed[it.name];
+      var isMix = it.purity === '混合物';
+      return '<div class="subst-card ' + (isMix ? 'is-mix' : '') + '">' +
+        '<div class="subst-top">' +
+          '<div>' +
+            '<strong class="subst-name">' + esc(it.name) + '</strong>' +
+            '<div class="subst-alias">俗名/常见物：<span>' + esc(it.alias) + '</span></div>' +
+          '</div>' +
+          (hidden
+            ? '<button type="button" class="btn small teal" data-rev-sub="' + esc(it.name) + '">🤔 翻看化学式</button>'
+            : '<div style="text-align:right;">' +
+                '<div class="subst-formula">' + chem(it.formula) + '</div>' +
+                '<span class="pill ' + (isMix ? 'orange' : 'teal') + '" style="padding:1px 7px;font-size:10.5px;">' + esc(it.purity + ' · ' + it.cat) + '</span>' +
+              '</div>') +
+        '</div>' +
+        (hidden
+          ? '<div class="muted" style="font-size:12px;margin-top:6px;">先在心里默想它的【化学式】以及属于【纯净物（单质/氧化物/酸/碱/盐）还是混合物】！</div>'
+          : '<p class="subst-note">' + chem(it.note) + '</p>') +
+      '</div>';
+    }).join('');
+
+    wrap.querySelectorAll('[data-rev-sub]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        stSubst.revealed[btn.getAttribute('data-rev-sub')] = true;
+        renderSubstCardsOnly(box);
+      });
+    });
+  }
+
+  function renderLessonSubstances() {
+    var box = root.querySelector('#lesson-substances');
+    var fams = CHEM.oxideFamilies || [];
+    var fam = fams[stSubst.oxIdx] || fams[0];
+    var tm = TRIAD_MODELS[stSubst.triad];
+    var curEdge = tm.edges[stSubst.edgeIdx] || tm.edges[0];
+
+    var n0 = tm.nodes[0], n1 = tm.nodes[1], n2 = tm.nodes[2];
+    var fromN = tm.nodes[curEdge.from], toN = tm.nodes[curEdge.to];
+
+    box.innerHTML =
+      '<div class="learn-card-head">' +
+        '<span class="lesson-badge">10 · 认清物质真身</span>' +
+        '<h2>氧化物归在哪里？铁锈、生石灰、纯碱、胆矾…常见物质与化学式全打通</h2>' +
+        '<p class="muted">上海中考推断与选择题极爱考“俗名 / 生活混合物 ↔ 主要成分化学式 ↔ 物质类别”。先摸清<strong>氧化物三大分支归属</strong>与<strong>钙三角 / 钠三碱</strong>转化链，再用下方 28 张高频物质卡遮罩自测！</p>' +
+      '</div>' +
+
+      /* 模块 A + B 双栏：左看氧化物三大分支归属，右点钙三角 / 钠三碱 2D SVG */
+      '<div class="learn-split">' +
+        '<div>' +
+          '<div class="ctrl-group-label">① 氧化物家族归属：点选查看三大分支 + 铁锈等伪氧化物排雷</div>' +
+          '<div class="step-tabs">' +
+            fams.map(function (f, fi) {
+              return '<button type="button" class="step-tab ' + (fi === stSubst.oxIdx ? 'active' : '') + '" data-oxfam="' + fi + '">' + esc(f.badge.replace(/^分支 |^⚠️ 高频陷阱 · /, '')) + '</button>';
+            }).join('') +
+          '</div>' +
+          (fam
+            ? '<div class="derive-box ' + (fam.id === 'fake-ox' ? 'highlight' : '') + '">' +
+                '<div class="derive-k">' + esc(fam.badge) + ' — ' + esc(fam.title) + '</div>' +
+                '<div class="pill-row" style="margin-bottom:8px;">' +
+                  fam.examples.map(function (ex) { return '<span class="pill blue">' + chem(ex) + '</span>'; }).join('') +
+                '</div>' +
+                '<p class="derive-note" style="margin:0 0 8px;"><strong>🧭 通性归属：</strong>' + chem(fam.rule) + '</p>' +
+                '<div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:12.5px;line-height:1.72;">' +
+                  fam.equations.map(function (eq) { return '<div>• ' + chem(eq) + '</div>'; }).join('') +
+                '</div>' +
+                '<div class="callout" style="margin-top:8px;font-size:12.4px;"><strong>⚡ 考场避坑：</strong>' + chem(fam.pitfall) + '</div>' +
+              '</div>'
+            : '') +
+        '</div>' +
+
+        '<div class="svg-stage-box">' +
+          '<div class="seg" style="display:flex;width:100%;margin-bottom:8px;">' +
+            '<button type="button" style="flex:1;" class="' + (stSubst.triad === 'ca' ? 'active' : '') + '" data-triad-m="ca">🔥 钙三角（生/熟/灰石）</button>' +
+            '<button type="button" style="flex:1;" class="' + (stSubst.triad === 'na' ? 'active' : '') + '" data-triad-m="na">🔥 钠三碱（火/纯/小苏打）</button>' +
+          '</div>' +
+
+          '<svg viewBox="0 0 360 194" width="360" height="194" aria-label="钙三角与钠三碱物质转化关系图">' +
+            '<defs>' +
+              '<marker id="tri-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+                '<path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>' +
+              '</marker>' +
+            '</defs>' +
+            /* 三角底边灰线 */
+            '<line x1="' + n0.x + '" y1="' + (n0.y + 20) + '" x2="' + (n1.x + 28) + '" y2="' + (n1.y - 22) + '" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<line x1="' + (n1.x + 56) + '" y1="' + n1.y + '" x2="' + (n2.x - 56) + '" y2="' + n2.y + '" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<line x1="' + (n2.x - 28) + '" y1="' + (n2.y - 22) + '" x2="' + n0.x + '" y2="' + (n0.y + 20) + '" stroke="#cbd5e1" stroke-width="2"/>' +
+            /* 当前高亮转化箭头 */
+            '<line x1="' + ((fromN.x * 0.72 + toN.x * 0.28).toFixed(1)) + '" y1="' + ((fromN.y * 0.72 + toN.y * 0.28).toFixed(1)) + '" ' +
+                  'x2="' + ((fromN.x * 0.28 + toN.x * 0.72).toFixed(1)) + '" y2="' + ((fromN.y * 0.28 + toN.y * 0.72).toFixed(1)) + '" ' +
+                  'stroke="#d97706" stroke-width="3.4" marker-end="url(#tri-arr)"/>' +
+            /* 三个物质顶点卡片 */
+            tm.nodes.map(function (nd) {
+              return '<g>' +
+                '<rect x="' + (nd.x - 66) + '" y="' + (nd.y - 23) + '" width="132" height="46" rx="11" fill="' + nd.color + '" stroke="' + nd.stroke + '" stroke-width="2"/>' +
+                '<text x="' + nd.x + '" y="' + (nd.y - 3) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">' + nd.f + '</text>' +
+                '<text x="' + nd.x + '" y="' + (nd.y + 14) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">' + nd.alias + '</text>' +
+              '</g>';
+            }).join('') +
+          '</svg>' +
+
+          '<div class="pill-row" style="justify-content:center;margin:4px 0 6px;">' +
+            tm.edges.map(function (eg, ei) {
+              return '<button type="button" class="chip ' + (ei === stSubst.edgeIdx ? 'active' : '') + '" style="padding:5px 10px;font-size:12px;" data-tedge="' + ei + '">' + esc(eg.label) + '</button>';
+            }).join('') +
+          '</div>' +
+
+          '<div class="phenom-card revealed">' +
+            '<strong>' + chem(curEdge.eq) + '</strong>' +
+            '<p>' + chem(curEdge.desc) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* 模块 C：28 种常见物质 · 俗名 / 主要成分 · 化学式互动速查与遮罩自测墙 */
+      '<div style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+          '<div class="ctrl-group-label" style="margin:0;">② 常见物质 ↔ 俗名/主要成分 ↔ 化学式对照卡（<span id="subst-count">共 28 项</span>）</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+            '<input type="search" id="subst-search" value="' + esc(stSubst.q) + '" placeholder="搜俗名/物质（如：铁锈 / 纯碱 / 胆矾）" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);font-size:12.5px;width:220px;" />' +
+            '<button type="button" class="btn small ' + (stSubst.maskQuiz ? 'primary' : 'teal') + '" id="btn-subst-mask">' +
+              (stSubst.maskQuiz ? '👁️ 显示全部化学式' : '🙈 遮住化学式自测一遍') +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="pill-row" style="margin-bottom:12px;">' +
+          [
+            { id: 'all',            label: '全部必背 (28)' },
+            { id: 'oxide',          label: '🧱 氧化物与铁锈/矿石' },
+            { id: 'acid-base-salt', label: '🧪 俗名易混酸碱盐' },
+            { id: 'mix',            label: '⚠️ 生活溶液/气体/合金（混合物！）' },
+            { id: 'elem-org',       label: '🌡️ 水银与常见有机物' }
+          ].map(function (g) {
+            return '<button type="button" class="chip ' + (stSubst.group === g.id ? 'active' : '') + '" style="padding:5px 11px;font-size:12.3px;" data-sgrp="' + g.id + '">' + esc(g.label) + '</button>';
+          }).join('') +
+        '</div>' +
+
+        '<div class="subst-grid" id="subst-cards-wrap"></div>' +
+      '</div>' +
+      lessonFooterHtml(LESSONS[9]);
+
+    renderSubstCardsOnly(box);
+
+    box.querySelectorAll('[data-oxfam]').forEach(function (b) {
+      b.addEventListener('click', function () { stSubst.oxIdx = +b.dataset.oxfam; renderLessonSubstances(); });
+    });
+    box.querySelectorAll('[data-triad-m]').forEach(function (b) {
+      b.addEventListener('click', function () { stSubst.triad = b.getAttribute('data-triad-m'); stSubst.edgeIdx = 0; renderLessonSubstances(); });
+    });
+    box.querySelectorAll('[data-tedge]').forEach(function (b) {
+      b.addEventListener('click', function () { stSubst.edgeIdx = +b.getAttribute('data-tedge'); renderLessonSubstances(); });
+    });
+    box.querySelectorAll('[data-sgrp]').forEach(function (b) {
+      b.addEventListener('click', function () { stSubst.group = b.getAttribute('data-sgrp'); renderLessonSubstances(); });
+    });
+    box.querySelector('#subst-search').addEventListener('input', function (e) {
+      stSubst.q = e.target.value;
+      renderSubstCardsOnly(box);
+    });
+    box.querySelector('#btn-subst-mask').addEventListener('click', function () {
+      stSubst.maskQuiz = !stSubst.maskQuiz;
+      stSubst.revealed = {};
+      renderLessonSubstances();
+    });
+    bindLessonFooter(box, LESSONS[9]);
+  }
+
+  /* ==================== 第 11 课：写反应四步法 & 互动酸碱盐溶解性速查表 ==================== */
   function renderLessonSummary() {
     var box = root.querySelector('#lesson-summary');
     var sd = CHEM.solubilityData;
@@ -1565,7 +1822,7 @@ CHEM.views.learn = function (root, targetLesson) {
 
     box.innerHTML =
       '<div class="learn-card-head">' +
-        '<span class="lesson-badge">10 · 把散点串成知识网</span>' +
+        '<span class="lesson-badge">11 · 把散点串成知识网</span>' +
         '<h2>陌生反应四步推理法 &amp; 互动酸碱盐溶解性速查表</h2>' +
         '<p class="muted">遇到上海中考框图推断、物质鉴别与除杂题时，按“四步思维法”走一遍，再点选下方溶解性表任意交叉格核对沉淀与特征颜色。</p>' +
       '</div>' +
@@ -1573,7 +1830,7 @@ CHEM.views.learn = function (root, targetLesson) {
       /* 写反应四步通用思维链 */
       '<div class="four-step-strip">' +
         '<div class="fstep-item"><span>① 认类别</span><p>先分清反应物是单质、氧化物、酸、碱还是盐（警惕纯碱 Na₂CO₃ 是盐！）</p></div>' +
-        '<div class="fstep-item"><span>② 找通性</span><p>酸五条、碱四条、盐四条；酸性氧化物+碱归在碱的通性</p></div>' +
+        '<div class="fstep-item"><span>② 找通性</span><p>酸五条（含除铁锈）、碱四条（含酸性氧化物）、盐四条</p></div>' +
         '<div class="fstep-item"><span>③ 查条件</span><p>置换看金属活动性（H前/前换后且盐可溶）；复分解看有无沉淀/气体/水</p></div>' +
         '<div class="fstep-item"><span>④ 写并配平</span><p>交叉法写对新化学式，配平原子个数，标准条件与 ↑ ↓</p></div>' +
       '</div>' +
@@ -1620,7 +1877,7 @@ CHEM.views.learn = function (root, targetLesson) {
         '</table>' +
       '</div>' +
       '<p class="muted" style="font-size:12px;margin:8px 0 0;">💡 口诀速记：<strong>钾钠铵盐硝酸盐，完全溶解不沉淀；盐酸盐除氯化银（AgCl↓），硫酸盐除硫酸钡（BaSO₄↓）；碳酸盐和氢氧根，溶者只有钾钠铵（碱另加钡溶、钙微溶）！</strong></p>' +
-      lessonFooterHtml(LESSONS[9]);
+      lessonFooterHtml(LESSONS[10]);
 
     box.querySelectorAll('[data-sr]').forEach(function (td) {
       td.addEventListener('click', function () {
@@ -1629,7 +1886,7 @@ CHEM.views.learn = function (root, targetLesson) {
         renderLessonSummary();
       });
     });
-    bindLessonFooter(box, LESSONS[9]);
+    bindLessonFooter(box, LESSONS[10]);
   }
 
   /* ==================== 初次渲染与事件绑定 ==================== */
@@ -1643,6 +1900,7 @@ CHEM.views.learn = function (root, targetLesson) {
   renderLessonSolubility();
   renderLessonCoReduce();
   renderLessonGasPurify();
+  renderLessonSubstances();
   renderLessonSummary();
 
   root.querySelector('#btn-hero-start').addEventListener('click', function () {

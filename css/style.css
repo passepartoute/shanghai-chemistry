@@ -711,6 +711,24 @@ sub { bottom: -0.22em; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
 
+.subst-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(276px, 1fr)); gap: 10px;
+}
+.subst-card {
+  background: #f8fafc; border: 1px solid var(--border); border-radius: 11px;
+  padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between;
+  transition: border-color 0.14s, background 0.14s;
+}
+.subst-card:hover { border-color: var(--teal); background: #fff; }
+.subst-card.is-mix { background: #fffdf7; border-color: #fde68a; }
+.subst-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.subst-name { font-size: 14.5px; font-weight: 800; color: #0f172a; }
+.subst-alias { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.subst-alias span { color: #b45309; font-weight: 700; }
+.subst-formula { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 2px; }
+.subst-card.is-mix .subst-formula { color: #c2410c; font-size: 13.8px; }
+.subst-note { margin: 7px 0 0; font-size: 12.2px; line-height: 1.62; color: #334155; padding-top: 7px; border-top: 1px dashed var(--border); }
+
 /* ---------------- 闯关练习（#/quiz） ---------------- */
 .quiz-modes-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .quiz-stage-card { max-width: 860px; margin: 0 auto; padding: 22px 24px; }
