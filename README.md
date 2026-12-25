@@ -47,7 +47,7 @@
 
 ## 🚀 在线访问与本地运行
 
-- **在线地址**：<https://myasibo.cc/shanghai-chemistry/>
+- **在线地址**：<https://chemistry.myasibo.cc/>
 - **本地运行**（100% 零构建纯静态工程，内置本地 `vendor/three.min.js`，无任何外部 CDN 依赖）：
 
 ```bash
